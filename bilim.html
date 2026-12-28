@@ -56,11 +56,12 @@ async function royxat(){const H=await (await fetch('hudud.json')).json();
  const v=sel('viloyat','Viloyat',Object.keys(H)),t=sel('tuman','Shahar yoki tuman',[]),s=sel('sinf','Sinf',[5,6,7,8,9]),harf=sel('harf','Sinf harfi',['A','B','V','G','D']),r=sel('rol','Men…',[['oquvchi','Oʻquvchiman'],['oqituvchi','Oʻqituvchiman']]);
  v.onchange=()=>t.replaceChildren(h('option',{value:''},'Shahar yoki tuman'),...(H[v.value]||[]).map(x=>h('option',{},x)));
  r.onchange=()=>{s.hidden=harf.hidden=r.value==='oqituvchi'};
- const f=h('form',{},r,h('input',{name:'ism',placeholder:'Ism va familiya',required:''}),v,t,h('input',{name:'maktab',type:'number',min:1,max:999,placeholder:'Maktab raqami',required:''}),s,harf,
-  h('input',{name:'login',placeholder:'Login oʻylab toping',autocomplete:'username',required:''}),h('input',{name:'pin',type:'password',inputmode:'numeric',placeholder:'PIN (6 raqam)',autocomplete:'new-password',required:''}),
-  h('p',{},'Telefon, manzil va rasm soʻralmaydi. Oʻquvchi hisobi ota-ona roziligi olingach, oʻqituvchi tomonidan ochiladi.'),h('button',{},'Davom etish'));
- f.onsubmit=urin(async e=>{e.preventDefault();saqla((await api('royxat',Object.fromEntries(new FormData(f)))).token);await bosh()});
+ const f=h('form',{},r,h('input',{name:'ism',placeholder:'Ism',autocomplete:'given-name',minlength:2,required:''}),h('input',{name:'fam',placeholder:'Familiya',autocomplete:'family-name',required:''}),v,t,h('input',{name:'maktab',type:'number',min:1,max:999,placeholder:'Maktab raqami',required:''}),s,harf,
+  h('input',{name:'login',placeholder:'Login (familiyangizni yozmang)',autocomplete:'username',required:''}),h('input',{name:'pin',type:'password',inputmode:'numeric',placeholder:'PIN (6 raqam)',autocomplete:'new-password',required:''}),
+  h('p',{},'Familiyangiz saqlanmaydi, faqat birinchi harfi: «Aziz K.». Telefon, manzil va rasm soʻralmaydi. Oʻquvchi hisobi ota-ona roziligi olingach, oʻqituvchi tomonidan ochiladi.'),h('button',{},'Davom etish'));
+ f.onsubmit=urin(async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));d.ism=qisqa(d.ism.trim().split(/\s+/)[0]+' '+d.fam.trim());delete d.fam;saqla((await api('royxat',d)).token);await bosh()});
  sahifa(h('h1',{},'Roʻyxatdan oʻtish'),f,h('button',{class:'i',onclick:kir},'Orqaga'))}
+const qisqa = ism => { const [a, b] = String(ism).trim().split(/\s+/); if (!b) return a; const h = (b.match(/^(sh|ch|[og]['ʻʼ‘’`])/i) || [b[0]])[0]; return a + ' ' + h[0].toUpperCase() + h.slice(1).toLowerCase() + '.'; };
 const chiq=()=>h('button',{class:'i',onclick:()=>{saqla('');kir()}},'Chiqish');
 async function bosh(){const u=await api('men');
  const bosh_=[h('h1',{},u.ism),h('p',{},`${u.tuman}, ${u.maktab}-maktab`+(u.sinf?`, ${u.sinf}-${u.harf} sinf`:''))];
@@ -82,6 +83,6 @@ async function reyting(fan,doira='maktab'){const r=await api(`reyting?fan=${enco
  sahifa(h('h1',{},fan+' · reyting'),s,...r.map(x=>h('div',{class:'r'+(x.men?' men':'')+(x.orin<4?' o'+x.orin:'')},h('span',{},`${x.orin}. ${x.ism} (${x.maktab}-maktab)`),h('b',{},x.ball))),h('button',{class:'i',onclick:urin(bosh)},'Orqaga'))}
 async function tasdiqlar(){const r=await api('kutayotganlar');
  sahifa(h('h1',{},'Tasdiq kutayotganlar'),r.length?null:h('p',{},'Hozircha hech kim yoʻq.'),...r.map(x=>{const c=h('input',{type:'checkbox'});
-  return h('div',{class:'q'},h('b',{},`${x.ism}, ${x.sinf}-${x.harf}`),h('label',{class:'c'},c,'Ota-onasining yozma roziligini oldim'),h('button',{onclick:urin(async()=>{await api('tasdiq',{id:x.id,rozilik:c.checked});await tasdiqlar()})},'Tasdiqlash'))}),h('button',{class:'i',onclick:urin(bosh)},'Orqaga'))}
+  return h('div',{class:'q'},h('b',{},`${x.ism} (${x.login}), ${x.sinf}-${x.harf}`),h('label',{class:'c'},c,'Ota-onasining yozma roziligini oldim'),h('button',{onclick:urin(async()=>{await api('tasdiq',{id:x.id,rozilik:c.checked});await tasdiqlar()})},'Tasdiqlash'))}),h('button',{class:'i',onclick:urin(bosh)},'Orqaga'))}
 token?urin(bosh)().then(()=>{if(!m.children.length||m.children.length===1&&token)kir()}):kir();
 </script><script src="fon.js"></script></html>

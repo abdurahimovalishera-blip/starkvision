@@ -47,10 +47,9 @@ const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;
 const N=oqi('natijalar',[]).filter(o=>o&&V.today(new Date(o.v))===bugun);
 const kun=(V.get('missiya',{}).kunlar||{})[bugun]||{};
 /* [nom, izoh, bajarildi soni, kerak, havola] */
-const KUN=[['1 ta test yeching','Testlar, bellashuv yoki haydovchilik',N.length+(kun.test||0),1,'testlar.html'],
+const KUN=[['1 marta bellashing','Doʻstingiz bilan yoki oʻzingiz',kun.test||0,1,'bellashuv.html'],
 ['1 ta vositadan foydalaning','Istalgan vosita',kun.vosita||0,1,'index.html#vositalar'],
-['Haydovchilik testidan oʻting','Kamida 80% toʻgʻri javob',N.filter(o=>o.b==='Haydovchilik'&&o.t>=o.j*.8).length,1,'avtotest.html'],
-['Kunlik savolga javob bering','Har kuni bitta yangi savol',V.get('kunlik',{})[bugun]?1:0,1,'savol.html']];
+['3 marta vosita ishlating','Hujjat, PDF, rasm yoki hisob',kun.vosita||0,3,'index.html#vositalar']];
 const IZ={vosita:'index.html#vositalar',turli:'index.html#vositalar',kun:'index.html',galaba:'bellashuv.html',ontalik:'bellashuv.html',bellashuv:'bellashuv.html',togri:'bellashuv.html',xarakter:'xarakter.html',rezyume:'rezyume.html',test:'test-tuzish.html'};
 function karta(ota,nom,izoh,n,k,h){const d=el('div',null,'q ms'),b=el('div',null,'bosh'),s=el('span'),bor=Math.min(n,k),p=el('div',null,'bar-p'),i=el('i');
   s.append(el('b',nom),el('small',izoh));b.append(s,el('span',bor>=k?'✓ Bajarildi':bor+' / '+k,'hol'));i.style.width=(bor/k*100)+'%';p.append(i);d.append(b,p);
@@ -67,7 +66,7 @@ V.NISHON.forEach(b=>{const s=olgan(b),c=el('button',null,s?'':'yoq'),i=el('i'),N
 $('#mj').textContent=V.NISHON.filter(olgan).length+' / '+V.NISHON.length+' nishon olingan. Olingan nishonni bossangiz, u qalqib chiqadi.';
 /* Sertifikatlar */
 const S=V.get('sertifikatlar',[]);
-if(!S.length){const d=el('div',null,'q');d.append(el('h2','Hali sertifikat yoʻq'),el('p','Viktorinada sertifikat olsangiz, u shu roʻyxatda paydo boʻladi.','m'));const a=el('a','Viktorinaga oʻtish','bt');a.href='viktorina.html';d.append(a);$('#sl').append(d);}
+if(!S.length){const d=el('div',null,'q');d.append(el('h2','Hali sertifikat yoʻq'),el('p','Bilim bellashuvi gʻoliblari sertifikatini Bellashuv sahifasida, oʻz hisobida koʻradi.','m'));const a=el('a','Bellashuvga oʻtish','bt');a.href='bilim.html';d.append(a);$('#sl').append(d);}
 S.forEach(s=>{const d=el('div',null,'q ms');d.append(el('b',s.fan||'Bilimlar viktorinasi'),el('small',[s.ball!=null?s.ball+' ball':'',s.sana||'','№ '+s.id].filter(Boolean).join(' · ')));const t=el('div',null,'tg'),a=el('a','Tekshirish','bt'),y=el('button','Yuklab olish','bt');a.href='sert.html#'+encodeURIComponent(s.id);y.type='button';y.onclick=()=>yukla(s);t.append(a,y);d.append(t);$('#sl').append(d);});
 function yukla(s){HUJJAT.pdf([{t:'StarkVision',a:'c',b:true,s:22,o:40},{t:'SERTIFIKAT',a:'c',b:true,s:34,o:30},{t:s.ism||'',a:'c',b:true,s:24,o:40},{t:(s.fan||'Bilimlar viktorinasi')+(s.ball!=null?' — '+s.ball+' ball':''),a:'c',s:16,o:20},{t:'Kod: '+s.id+(s.sana?'   Sana: '+s.sana:''),a:'c',s:12,o:200},{t:'Haqiqiyligini tekshirish: starkvision.uz/sert.html#'+s.id,a:'c',s:12,o:6}],'sertifikat-'+s.id);}
 $('#tk').onclick=()=>{const k=$('#kod').value.trim().toUpperCase();if(k.length<5){V.toast('Kodni kiriting');return;}location.href='sert.html#'+encodeURIComponent(k);};

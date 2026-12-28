@@ -769,7 +769,7 @@ html[data-theme="light"] .bgv video{filter:saturate(.9) brightness(1.05)}
 .mus[aria-pressed="true"] .slash{display:none}
 .mus.playing svg{animation:musPulse 1.6s ease-in-out infinite}
 @keyframes musPulse{50%{transform:scale(1.12)}}
-@media (max-width:560px){.bar .mus{margin-left:auto}.bar .mus + .thm{margin-left:0}}
+@media (max-width:560px){.bar .thm{margin-left:auto}}
 @media (prefers-reduced-motion:reduce){.mus.playing svg{animation:none}}
 
 /* ---------- v5: footer ---------- */
@@ -828,7 +828,6 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
       <a href="index.html#donate" data-i18n="nav_donate">Donat</a>
       <a href="index.html#contact" data-i18n="nav_contact">Aloqa</a>
     </nav>
-    <button class="thm mus" id="mus" type="button" aria-label="Musiqa" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><i class="slash" aria-hidden="true"></i></button>
     <button class="thm" id="thm" type="button" aria-label="Oq / qora rejim"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1-8.313-12.454z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m8-9v1m8 8h1m-9 8v1M5.6 5.6l.7.7m12.1-.7l-.7.7m0 11.4l.7.7m-12.1-.7l-.7.7"/></svg></button>
     <div class="langs" role="group" aria-label="Til / Language">
       <button type="button" data-lang="uz">UZ</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="ru">RU</button>
@@ -2360,34 +2359,12 @@ setInterval(() => { if (!document.hidden && !Q) loadBoard(); }, 60000);
   var LS = { get: function(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function(k, v){ try { localStorage.setItem(k, v); } catch (e) {} } };
   var SS = { get: function(k){ try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: function(k, v){ try { sessionStorage.setItem(k, v); } catch (e) {} } };
   var lang = LS.get('lang'); if (['uz', 'en', 'ru'].indexOf(lang) < 0) lang = 'uz';
-  var TX = { uz: ['Musiqani yoqish', 'Musiqani oʻchirish'], en: ['Turn music on', 'Turn music off'], ru: ['Включить музыку', 'Выключить музыку'] }[lang];
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var saveData = !!(navigator.connection && navigator.connection.saveData);
 
   /* Ovoz konteksti (bitta, hammaga) */
   var AC = null;
   window.__actx = function(){ if (!AC) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; AC = new C(); } if (AC.state === 'suspended') AC.resume(); return AC; };
-
-  /* Musiqa */
-  var VOL = 0.2, a = null, g = null, playing = false, ducked = false;
-  var btn = document.getElementById('mus');
-  function want(){ return LS.get('music') !== 'off'; }
-  function ui(){ if (!btn) return; var on = want(); btn.setAttribute('aria-pressed', String(on)); btn.classList.toggle('playing', playing); btn.title = on ? TX[1] : TX[0]; btn.setAttribute('aria-label', btn.title); }
-  function ensure(){
-    if (a) return true; var ctx = window.__actx(); if (!ctx) return false;
-    a = new Audio('media/musiqa-gymnopedie.mp3'); a.loop = true; a.preload = 'auto';
-    var t = +SS.get('musT') || 0; if (t) { try { a.currentTime = t; } catch (e) {} }
-    g = ctx.createGain(); g.gain.value = 0; ctx.createMediaElementSource(a).connect(g); g.connect(ctx.destination); return true;
-  }
-  function ramp(to, sec){ if (!g) return; var c = window.__actx(), n = c.currentTime; g.gain.cancelScheduledValues(n); g.gain.setValueAtTime(g.gain.value, n); g.gain.linearRampToValueAtTime(to, n + sec); }
-  function play(){ if (!want() || playing || window.__introBusy) return; if (!ensure()) return; var p = a.play(); playing = true; ramp(ducked ? VOL * 0.25 : VOL, 2.5); ui(); if (p && p.catch) p.catch(function(){ playing = false; ui(); }); }
-  function stop(){ if (!a || !playing) return; playing = false; ramp(0, 0.5); setTimeout(function(){ if (!playing) a.pause(); }, 550); ui(); }
-  window.__music = { play: play, stop: stop, duck: function(on){ ducked = on; if (playing) ramp(on ? VOL * 0.25 : VOL, 0.4); } };
-  if (btn) btn.addEventListener('click', function(e){ e.stopPropagation(); if (want()) { LS.set('music', 'off'); stop(); } else { LS.set('music', 'on'); play(); } ui(); });
-  function first(){ document.removeEventListener('pointerdown', first, true); document.removeEventListener('keydown', first, true); setTimeout(play, 0); }
-  document.addEventListener('pointerdown', first, true); document.addEventListener('keydown', first, true);
-  addEventListener('pagehide', function(){ if (a && playing) SS.set('musT', String(a.currentTime)); });
-  ui();
 
   /* Fasl */
   var m = new Date().getMonth();

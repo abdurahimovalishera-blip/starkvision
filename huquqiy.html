@@ -165,7 +165,7 @@ html[data-theme="light"] .bgv video{filter:saturate(.9) brightness(1.05)}
 .mus[aria-pressed="true"] .slash{display:none}
 .mus.playing svg{animation:musPulse 1.6s ease-in-out infinite}
 @keyframes musPulse{50%{transform:scale(1.12)}}
-@media (max-width:560px){.bar .mus{margin-left:auto}.bar .mus + .thm{margin-left:0}}
+@media (max-width:560px){.bar .thm{margin-left:auto}}
 @media (prefers-reduced-motion:reduce){.mus.playing svg{animation:none}}
 
 /* ---------- v5: footer ---------- */
@@ -214,7 +214,6 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
                   <a href="index.html#donate">Donat</a>
       <a href="index.html#contact">Aloqa</a>
     </nav>
-    <button class="thm mus" id="mus" type="button" aria-label="Musiqa" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><i class="slash" aria-hidden="true"></i></button>
     <button class="thm" id="thm" type="button" aria-label="Oq / qora rejim"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1-8.313-12.454z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m8-9v1m8 8h1m-9 8v1M5.6 5.6l.7.7m12.1-.7l-.7.7m0 11.4l.7.7m-12.1-.7l-.7.7"/></svg></button>
   </div>
 </header>
@@ -234,7 +233,7 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
   <main>
     <h1>Huquqiy maʼlumot</h1>
     <p class="lead">Bu sahifada saytdan foydalanish qoidalari, maʼlumotlaringiz qanday saqlanishi va boshqa muhim eslatmalar jamlangan.</p>
-    <p class="upd">Oxirgi yangilanish: 25-dekabr, 2026-yil</p>
+    <p class="upd">Oxirgi yangilanish: 28-dekabr, 2026-yil</p>
 
     <section class="doc" id="shartlar">
       <h2>1. Foydalanish shartlari</h2>
@@ -250,7 +249,7 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
       <ul>
         <li>Saytdagi maʼlumotlar taʼlimiy maqsadda beriladi. Biz ularni toʻgʻri va aniq saqlashga harakat qilamiz, ammo xatolar boʻlishi mumkin. Xato topsangiz, «Aloqa» boʻlimi orqali yozing.</li>
         <li>Test natijalari rasmiy imtihon, sertifikat yoki mutaxassis xulosasi oʻrnini bosmaydi.</li>
-        <li>Saytdagi tashqi havolalar (yangilik manbalari, toʻlov ilovalari va boshqalar) oʻz egalarining qoidalari asosida ishlaydi.</li>
+        <li>Saytdagi tashqi havolalar (dorixona xizmatlari, toʻlov ilovalari va boshqalar) oʻz egalarining qoidalari asosida ishlaydi.</li>
       </ul>
       <h3>Oʻzgarishlar</h3>
       <p>Ushbu shartlar yangilanishi mumkin. Yangi tahrir shu sahifada eʼlon qilingan kundan kuchga kiradi. Munosabatlar Oʻzbekiston Respublikasi qonunchiligi bilan tartibga solinadi.</p>
@@ -271,7 +270,10 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
           <tr><td>Donat haqida xabar</td><td>Formaga oʻzingiz yozgan maʼlumot: ism (ixtiyoriy), summa, karta va xabar.</td></tr>
           <tr><td>Testlar sahifasi</td><td>Natijalar faqat sizning qurilmangizda (brauzer xotirasida) saqlanadi va serverga yuborilmaydi.</td></tr>
           <tr><td>Foydali vositalar (summa, alifbo, kredit, QR-kod, PDF, rezyume va boshqalar)</td><td>Yozgan matningiz, fayl va rasmlaringiz faqat qurilmangizda ishlanadi, serverga yuborilmaydi. Baʼzi maydonlar qulaylik uchun brauzer xotirasida eslab qolinadi.</td></tr>
-          <tr><td>Bellashuv va oʻz testini tuzish</td><td>Savollar, ism va natija havolaning oʻzida saqlanadi. Havolani kimga yuborsangiz, oʻsha odam ularni koʻradi.</td></tr>
+          <tr><td>Bilim bellashuvi (roʻyxatdan oʻtganlar)</td><td>Ism va familiyaning birinchi harfi («Aziz K.»), viloyat, tuman, maktab, oʻquvchida sinf ham, login, natija va berilgan sertifikat. PIN faqat qaytarib boʻlmaydigan kod koʻrinishida saqlanadi. Oʻquvchi hisobini shu maktab oʻqituvchisi ota-ona roziligini olgach tasdiqlaydi. Reytingda boshqalarga ism va familiyaning birinchi harfi, maktab raqami va ball koʻrinadi. Sertifikat havolasini ochgan odam shu qisqa ism, tuman, maktab, sinf va natijani koʻradi. Toʻliq familiya serverga yuborilmaydi: uni sertifikat egasi chop etishdan oldin oʻzi yozadi va u saqlanmaydi.</td></tr>
+          <tr><td>Tibbiy yordam</td><td>Yozganlaringiz faqat brauzeringizda ishlanadi, serverga yuborilmaydi va sahifa yopilganda oʻchadi. Toshkent ob-havosi Open-Meteo xizmatidan olinadi.</td></tr>
+          <tr><td>AI taqdimot</td><td>Siz yozgan mavzu va sozlamalar taqdimot matnini tuzish uchun serverimiz orqali Google Gemini xizmatiga yuboriladi. Mavzuga shaxsiy maʼlumot yozmang.</td></tr>
+          <tr><td>Doʻstlar bellashuvi va oʻz testini tuzish</td><td>Savollar, ism va natija havolaning oʻzida saqlanadi. Havolani kimga yuborsangiz, oʻsha odam ularni koʻradi.</td></tr>
           <tr><td>«Xato topdingizmi?» xabari</td><td>Faqat oʻzingiz yozgan matn va sahifa nomi sayt egasiga yuboriladi.</td></tr>
           <tr><td>Homiladorlik va psixologik testlar</td><td>Javoblar hech qayerga yuborilmaydi va saqlanmaydi.</td></tr>
         </tbody>
@@ -283,7 +285,7 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
         <li>Saytni himoya qilish va firibgarlikning oldini olish.</li>
       </ul>
       <h3>Kim bilan ulashiladi</h3>
-      <p>Maʼlumotlaringiz sotilmaydi va reklama maqsadida uchinchi shaxslarga berilmaydi. Sayt ishlashi uchun quyidagi xizmatlardan foydalaniladi: Cloudflare (server va maʼlumotlar bazasi), GitHub Pages (sahifalarni joylashtirish), Telegram (kirish tugmasi va sayt egasiga xabarnoma), Google (Google orqali kirish), Google Fonts va jsDelivr (shriftlar va belgilar). Ushbu xizmatlarning serverlari Oʻzbekistondan tashqarida joylashgan boʻlishi mumkin.</p>
+      <p>Maʼlumotlaringiz sotilmaydi va reklama maqsadida uchinchi shaxslarga berilmaydi. Sayt ishlashi uchun quyidagi xizmatlardan foydalaniladi: Cloudflare (server va maʼlumotlar bazasi), GitHub Pages (sahifalarni joylashtirish), Telegram (kirish tugmasi va sayt egasiga xabarnoma), Google (Google orqali kirish va Gemini sunʼiy intellekti), Open-Meteo (ob-havo), Google Fonts va jsDelivr (shriftlar va belgilar). Ushbu xizmatlarning serverlari Oʻzbekistondan tashqarida joylashgan boʻlishi mumkin.</p>
       <h3 id="cookie">Brauzer xotirasi (cookie)</h3>
       <p>Sayt reklama yoki kuzatuv cookie fayllaridan foydalanmaydi. Saytga birinchi kirganingizda tanlov oynasi chiqadi:</p>
       <ul>
@@ -299,7 +301,7 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
       </ul>
       <p>Soʻrovni <a href="#aloqa">«Murojaat»</a> boʻlimidagi manzil orqali yuboring. Soʻrov iloji boricha tez, odatda 10 kun ichida koʻrib chiqiladi.</p>
       <h3>Voyaga yetmaganlar</h3>
-      <p>Sayt barcha yoshdagilar uchun ochiq. 18 yoshga toʻlmaganlar roʻyxatdan oʻtish va donat qilish uchun ota-ona yoki vasiyning roziligini olishi lozim.</p>
+      <p>Sayt barcha yoshdagilar uchun ochiq. 18 yoshga toʻlmaganlar roʻyxatdan oʻtish va donat qilish uchun ota-ona yoki vasiyning roziligini olishi lozim. Bilim bellashuvida bu rozilikni oʻqituvchi tasdiqlaydi. Ota-ona farzandining hisobi va natijalarini oʻchirishni istalgan vaqtda soʻrashi mumkin: «Murojaat» boʻlimidagi pochtaga oʻquvchining logini va maktabini yozing.</p>
     </section>
 
     <section class="doc" id="mualliflik">
@@ -308,8 +310,7 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
         <li>Viktorina va testlardagi savollar, izohlar va sayt dizayni StarkVision uchun tayyorlangan. Ulardan foydalanganda saytga faol havola koʻrsating.</li>
         <li>Belgilar: <a href="https://tabler.io/icons" target="_blank" rel="noopener">Tabler Icons</a> (MIT litsenziyasi) va <a href="https://simpleicons.org" target="_blank" rel="noopener">Simple Icons</a> (CC0). Shriftlar: Geist va Onest (SIL Open Font License).</li>
         <li>Rasmlar: <a href="https://pixabay.com" target="_blank" rel="noopener">Pixabay</a> litsenziyasi asosida.</li>
-        <li>Video va musiqa: fondagi videolar <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels litsenziyasi</a> asosida (mualliflar: Videas Cl, Jozef Papp, Suzy Hazelwood, Kmeel.com Videos, Andrew Soloviov). Bannerlardagi fotosuratlar ham Pexels litsenziyasi asosida (mualliflar: This And No Internet 25, Polina Tankilevitch, Anna Tarazevich, Kevin Chuang, Nataliya Vaitkevich, Lukas Hartmann). Musiqa: Erik Sati, «Gymnopédie No. 1», ijrochi Michael Laucke (jamoat mulki, <a href="https://commons.wikimedia.org/wiki/File:Satie_Gymnopedie_No_1_performed_by_Michael_Laucke.flac" target="_blank" rel="noopener">Wikimedia Commons</a>).</li>
-        <li>Yangiliklar boʻlimida boshqa nashrlarning materiallari toʻliq koʻchirilmaydi: faqat sarlavha, oʻz soʻzlarimiz bilan qisqa mazmun va asl manbaga faol havola beriladi. Rasm faqat manba ruxsat bergan hollarda qoʻyiladi.</li>
+        <li>Fotosuratlar <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels litsenziyasi</a> asosida (jumladan, Tibbiy yordam rasmi: Anthony Shkraba).</li>
         <li>Agar biror material mualliflik huquqingizni buzayotgan deb hisoblasangiz, bizga yozing — material tekshirilib, zarur boʻlsa olib tashlanadi.</li>
       </ul>
     </section>
@@ -319,6 +320,7 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
       <ul>
         <li><b>IQ va mantiq testi</b> haqiqiy IQ koʻrsatkichini aniqlamaydi. IQ faqat maxsus standart testlar va mutaxassis orqali aniqlanadi.</li>
         <li><b>Psixologik testlar</b> oʻzingizni yaxshiroq tanish uchun moʻljallangan va psixologik tashxis emas. Holatingiz sizni bezovta qilsa, shifokor yoki psixolog bilan maslahatlashing.</li>
+        <li><b>Tibbiy yordam boʻlimi</b> kalit soʻzlar boʻyicha umumiy yoʻnalish beradi. U shifokor emas, tashxis qoʻymaydi va dori buyurmaydi.</li>
         <li><b>Homiladorlik soʻrovnomalari</b> faqat maʼlumot uchun va shifokor koʻrigi hamda tahlil oʻrnini bosmaydi.</li>
         <li><b>Abituriyent testlari</b> mashq uchun. Rasmiy imtihon talablari va savollari bilan bogʻliq emas.</li>
       </ul>
@@ -341,9 +343,8 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
       <ul>
         <li>Donat — sayt egasiga jismoniy shaxs sifatida beriladigan ixtiyoriy va begʻaraz yordam. U toʻlov, xarid, investitsiya yoki qarz emas.</li>
         <li>Donat evaziga hech qanday tovar, xizmat yoki imtiyoz berilmaydi va u reytingga taʼsir qilmaydi.</li>
-        <li>Rasmiy rekvizitlar faqat bosh sahifadagi «Moliyaviy qoʻllab-quvvatlash» boʻlimida koʻrsatilgan kartalar. Biz hech qachon SMS kod, CVV yoki parol soʻramaymiz.</li>
+        <li>Rasmiy rekvizitlar faqat bosh sahifadagi «Donat» oynasida koʻrsatilgan kartalar. Biz hech qachon SMS kod, CVV yoki parol soʻramaymiz.</li>
       </ul>
-      <p>Toʻliq qoidalar bosh sahifadagi <a href="index.html#rules">«Xayriya qoidalari va xavfsizlik»</a> boʻlimida.</p>
     </section>
 
     <section class="doc" id="aloqa">
@@ -434,34 +435,12 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
   var LS = { get: function(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function(k, v){ try { localStorage.setItem(k, v); } catch (e) {} } };
   var SS = { get: function(k){ try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: function(k, v){ try { sessionStorage.setItem(k, v); } catch (e) {} } };
   var lang = LS.get('lang'); if (['uz', 'en', 'ru'].indexOf(lang) < 0) lang = 'uz';
-  var TX = { uz: ['Musiqani yoqish', 'Musiqani oʻchirish'], en: ['Turn music on', 'Turn music off'], ru: ['Включить музыку', 'Выключить музыку'] }[lang];
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var saveData = !!(navigator.connection && navigator.connection.saveData);
 
   /* Ovoz konteksti (bitta, hammaga) */
   var AC = null;
   window.__actx = function(){ if (!AC) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; AC = new C(); } if (AC.state === 'suspended') AC.resume(); return AC; };
-
-  /* Musiqa */
-  var VOL = 0.2, a = null, g = null, playing = false, ducked = false;
-  var btn = document.getElementById('mus');
-  function want(){ return LS.get('music') !== 'off'; }
-  function ui(){ if (!btn) return; var on = want(); btn.setAttribute('aria-pressed', String(on)); btn.classList.toggle('playing', playing); btn.title = on ? TX[1] : TX[0]; btn.setAttribute('aria-label', btn.title); }
-  function ensure(){
-    if (a) return true; var ctx = window.__actx(); if (!ctx) return false;
-    a = new Audio('media/musiqa-gymnopedie.mp3'); a.loop = true; a.preload = 'auto';
-    var t = +SS.get('musT') || 0; if (t) { try { a.currentTime = t; } catch (e) {} }
-    g = ctx.createGain(); g.gain.value = 0; ctx.createMediaElementSource(a).connect(g); g.connect(ctx.destination); return true;
-  }
-  function ramp(to, sec){ if (!g) return; var c = window.__actx(), n = c.currentTime; g.gain.cancelScheduledValues(n); g.gain.setValueAtTime(g.gain.value, n); g.gain.linearRampToValueAtTime(to, n + sec); }
-  function play(){ if (!want() || playing || window.__introBusy) return; if (!ensure()) return; var p = a.play(); playing = true; ramp(ducked ? VOL * 0.25 : VOL, 2.5); ui(); if (p && p.catch) p.catch(function(){ playing = false; ui(); }); }
-  function stop(){ if (!a || !playing) return; playing = false; ramp(0, 0.5); setTimeout(function(){ if (!playing) a.pause(); }, 550); ui(); }
-  window.__music = { play: play, stop: stop, duck: function(on){ ducked = on; if (playing) ramp(on ? VOL * 0.25 : VOL, 0.4); } };
-  if (btn) btn.addEventListener('click', function(e){ e.stopPropagation(); if (want()) { LS.set('music', 'off'); stop(); } else { LS.set('music', 'on'); play(); } ui(); });
-  function first(){ document.removeEventListener('pointerdown', first, true); document.removeEventListener('keydown', first, true); setTimeout(play, 0); }
-  document.addEventListener('pointerdown', first, true); document.addEventListener('keydown', first, true);
-  addEventListener('pagehide', function(){ if (a && playing) SS.set('musT', String(a.currentTime)); });
-  ui();
 
   /* Fasl */
   var m = new Date().getMonth();

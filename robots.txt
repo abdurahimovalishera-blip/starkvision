@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Disallow: /boshqaruv.html
 
 Sitemap: https://starkvision.uz/sitemap.xml

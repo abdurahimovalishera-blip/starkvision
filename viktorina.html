@@ -1495,7 +1495,7 @@ function openLogin() {
   dialog(d => {
     d.appendChild(el('h3', '', t('login_title')));
     d.appendChild(el('p', '', t('login_sub')));
-    const onSite = /(^|\.)alisher\.live$/.test(location.hostname);
+    const onSite = /(^|\.)(alisher\.live|starkvision\.uz)$/.test(location.hostname);
     if (API && CONFIG.BOT_USERNAME && onSite) { const tg = el('div', 'tgbox'); d.appendChild(tg); tgLinkBox(tg); }
     else d.appendChild(el('div', 'tgnote', t('tg_off')));
     if (API && CONFIG.GOOGLE_ID) { const g = el('div', 'gbox'); d.appendChild(g); googleBox(g); }

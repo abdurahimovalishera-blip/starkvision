@@ -1641,7 +1641,7 @@ function openLogin() {
   dialog(d => {
     d.appendChild(el('h3', '', t('login_title')));
     d.appendChild(el('p', '', t('login_sub')));
-    const onSite = /(^|\.)alisher\.live$/.test(location.hostname);
+    const onSite = /(^|\.)(alisher\.live|starkvision\.uz)$/.test(location.hostname);
     if (API && CONFIG.BOT_USERNAME && onSite) { const tg = el('div', 'tgbox'); d.appendChild(tg); tgLinkBox(tg); }
     else d.appendChild(el('div', 'tgnote', t('tg_off')));
     if (API && CONFIG.GOOGLE_ID) { const g = el('div', 'gbox'); d.appendChild(g); googleBox(g); }
@@ -1658,6 +1658,7 @@ function openLogin() {
       if (focus) { const f = pane.querySelector('input'); if (f) f.focus(); }
     };
     b1.onclick = () => show('new', 1); b2.onclick = () => show('old', 1); show('new');
+    const adm = el('a', 'small', { uz: 'Administrator kirishi', ru: 'Вход для администратора', en: 'Administrator sign-in' }[S.lang] || 'Administrator kirishi'); adm.href = 'boshqaruv.html'; adm.style.cssText = 'display:block;text-align:center;padding:12px 0 2px'; d.appendChild(adm);
   });
 }
 window.onTelegramAuth = async user => {

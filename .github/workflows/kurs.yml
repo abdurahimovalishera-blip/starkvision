@@ -1,0 +1,30 @@
+# Markaziy bank kursini har kuni kurs.json ga yozadi (bepul, server kerak emas)
+name: Valyuta kursi
+on:
+  schedule:
+    - cron: '20 1,5,12 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  kurs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kursni olish
+        run: |
+          curl -fsSL --retry 4 --max-time 40 https://cbu.uz/uz/arkhiv-kursov-valyut/json/ -o yangi.json
+          python3 - <<'PY'
+          import json
+          d = json.load(open('yangi.json', encoding='utf-8'))
+          assert len(d) > 20 and any(x['Ccy'] == 'USD' and float(x['Rate']) > 0 for x in d)
+          k = ['Ccy', 'CcyNm_UZ', 'Nominal', 'Rate', 'Diff', 'Date']
+          json.dump([{a: x[a] for a in k} for x in d], open('kurs.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+          PY
+          rm yangi.json
+      - name: Saqlash
+        run: |
+          git config user.name "kurs-bot"
+          git config user.email "kurs-bot@users.noreply.github.com"
+          git add kurs.json
+          git diff --cached --quiet || (git commit -m "Kurs yangilandi" && git push)

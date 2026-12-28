@@ -2522,7 +2522,7 @@ const E=document.querySelectorAll('.soch .g a');E.forEach(e=>e.dataset.v=1);
 if('IntersectionObserver' in window){const O=new IntersectionObserver(L=>{let n=0;for(const x of L)if(x.isIntersecting){const t=x.target;O.unobserve(t);setTimeout(()=>t.classList.add('in'),n++*140);}},{threshold:.18});E.forEach(e=>{e.classList.add('oyna');O.observe(e);});}
 const sp=n=>String(n).replace(/\B(?=(\d{3})+$)/g,' ');
 const KR=d=>{document.querySelector('.soch #kr').textContent=['USD','EUR','RUB'].map(c=>{const x=d.find(y=>y.Ccy===c),n=+x.Rate;return c+' '+(n>=1000?sp(Math.round(n)):n.toFixed(1).replace('.',','))+(+x.Diff>0?'▲':+x.Diff<0?'▼':'');}).join('\n');};
-fetch('kurs.json').then(r=>r.json()).then(KR).catch(()=>{});
+fetch('kurs.json').then(r=>r.json()).then(KR).catch(()=>{}).finally(()=>fetch('https://cbu.uz/uz/arkhiv-kursov-valyut/json/').then(r=>r.json()).then(KR).catch(()=>{}));
 }
 </script>
 <script>if('IntersectionObserver' in window){const io=new IntersectionObserver(l=>l.forEach(e=>e.target.classList.toggle('tinch',!e.isIntersecting)),{rootMargin:'60px'});document.querySelectorAll('.mk-k').forEach(a=>io.observe(a))}</script>

@@ -13,7 +13,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Kursni olish
         run: |
-          curl -fsSL --retry 4 --max-time 40 https://cbu.uz/uz/arkhiv-kursov-valyut/json/ -o yangi.json
+          if ! curl -fsSL --retry 1 --max-time 25 https://cbu.uz/uz/arkhiv-kursov-valyut/json/ -o yangi.json; then
+            echo "::warning::Markaziy bank javob bermadi, eski kurs.json qoldi. Sayt kursni bankdan oʻzi oladi."
+            exit 0
+          fi
           python3 - <<'PY'
           import json
           d = json.load(open('yangi.json', encoding='utf-8'))

@@ -5,16 +5,25 @@
 main{width:min(92vw,420px);background:rgba(8,18,34,.85);border:1px solid #e9c466;border-radius:200px 200px 16px 16px/120px 120px 16px 16px;padding:64px 24px 32px;text-align:center}
 .h{display:inline-block;border:1px solid #3ddc97;color:#3ddc97;border-radius:99px;padding:4px 14px}.yoq{border-color:#ff8b7a;color:#ff8b7a}
 h1{font:italic 30px Georgia,serif;margin:20px 0 4px}p{margin:4px 0;opacity:.85}.f{color:#e9c466;letter-spacing:4px;font-weight:700;margin-top:18px;text-transform:uppercase}small{opacity:.6}
-body{grid-template-rows:auto 1fr}header{place-self:start stretch;width:100%}</style><header><div class="bar" style="padding:10px 16px"></div></header><main id="m" class="sertifikat">Tekshirilmoqda…</main>
+body{grid-template-rows:auto 1fr}header{place-self:start stretch;width:100%}
+.chop{margin-top:22px;padding-top:18px;border-top:1px solid rgba(233,196,102,.35);display:grid;gap:10px}.chop input,.chop button{font:inherit;width:100%;min-height:46px;border-radius:12px;padding:10px 14px}.chop input{border:1px solid rgba(233,196,102,.6);background:rgba(8,18,34,.9);color:#fbf6ea}.chop button{border:0;background:#e9c466;color:#1b1405;font-weight:700;cursor:pointer}.chop p{font-size:14px}.xa{color:#ffb4a8;min-height:21px}.tek{display:none}
+@page{size:A4;margin:16mm}@media print{html,body{background:#fff!important;color:#111!important}body>*:not(main){display:none!important}body{display:block}main#m{outline:3px double #a67c1a!important;outline-offset:0;margin:20mm auto 0!important;width:150mm!important;background:#fff!important;color:#111!important;border:3px double #a67c1a!important;padding:22mm 14mm 14mm!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important}main *{color:#111!important;opacity:1!important}.h{border-color:#111}.chop{display:none}.tek{display:block;font-size:12px;overflow-wrap:anywhere;margin-top:14px}}</style><header><div class="bar" style="padding:10px 16px"></div></header><main id="m" class="sertifikat">Tekshirilmoqda…</main>
 <script>
 const API='https://starkvision-bellashuv.abdurahimovalishera.workers.dev/sertifikat';
 const id=(new URLSearchParams(location.search).get('id')||'').toUpperCase();
 const m=document.getElementById('m');
 const el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e};
+const qisqa = ism => { const [a, b] = String(ism).trim().split(/\s+/); if (!b) return a; const h = (b.match(/^(sh|ch|[og]['ʻʼ‘’`])/i) || [b[0]])[0]; return a + ' ' + h[0].toUpperCase() + h.slice(1).toLowerCase() + '.'; };
+const bir=x=>x.toLowerCase().replace(/['ʻʼ‘’`]/g,"'");
+/* toʻliq ism faqat shu sahifada ishlatiladi: serverga yuborilmaydi, saqlanmaydi */
+function chop(s,ism){const f=el('form','','chop'),i=el('input',''),x=el('p','','xa');i.placeholder='Toʻliq ism va familiya';i.setAttribute('aria-label',i.placeholder);i.required=true;i.autocomplete='name';x.setAttribute('role','alert');
+  f.append(el('p','Sertifikat egasimisiz? Chop etish uchun toʻliq ismingizni yozing. U hech qayerga yuborilmaydi.'),i,el('button','Chop etish'),x);
+  f.onsubmit=e=>{e.preventDefault();const t=i.value.trim().split(/\s+/).map(x=>x[0].toUpperCase()+x.slice(1)).join(' ');if(bir(qisqa(t))!==bir(s.ism)){x.textContent='Ism «'+s.ism+'» ga mos emas. Avval ism, keyin familiya yozing.';return}x.textContent='';ism.textContent=t;print()};
+  addEventListener('afterprint',()=>{ism.textContent=s.ism});return f}
 fetch(API+'?id='+encodeURIComponent(id)).then(async r=>{
   if(r.status===404){m.replaceChildren(el('div','✕ Bunday sertifikat yoʻq','h yoq'));return}
   if(!r.ok)throw 0;const s=await r.json();
-  m.replaceChildren(el('div','✓ Haqiqiy sertifikat','h'),el('h1',s.ism),el('p',s.maktab+', '+s.sinf),el('p',s.tuman),
-    el('div',s.fan,'f'),el('p',s.orin+'-oʻrin · '+s.ball+' ball'),el('small',s.sana+' · № '+s.id));
+  const ism=el('h1',s.ism);m.replaceChildren(el('div','✓ Haqiqiy sertifikat','h'),ism,el('p',s.maktab+', '+s.sinf),el('p',s.tuman),
+    el('div',s.fan,'f'),el('p',s.orin+'-oʻrin · '+s.ball+' ball'),el('small',s.sana+' · № '+s.id),el('p','StarkVision · Bilim bellashuvi. Bazadagi yozuv: '+s.ism+' Tekshirish: https://starkvision.uz/sertifikat.html?id='+s.id,'tek'),chop(s,ism));
 }).catch(()=>m.replaceChildren(el('p','Hozir tekshirib boʻlmadi. Birozdan keyin qayta urinib koʻring.')));
 </script><script src="fon.js"></script></html>

@@ -187,3 +187,9 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', qaytish); else qaytish();
 })();
+
+/* Texnik xato haqida egasining Telegram botiga xabar: faqat xato matni va sahifa nomi ketadi */
+(function(){if(window.__xb||!/(^|\.)starkvision\.uz$/.test(location.hostname))return;window.__xb=1;var n=0,T=/^(Script error|ResizeObserver|AbortError|TypeError: (Failed to fetch|Load failed|NetworkError|cancelled))/;
+function y(m){m=String(m||'').replace(/"[^"]*"/g,'"…"');if(!m||T.test(m)||navigator.onLine===false||n++>2)return;fetch('https://alisher-jarayon.abdurahimovalishera.workers.dev/texnik',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({m:m.slice(0,300),p:location.pathname})}).catch(function(){});}
+addEventListener('error',function(e){var t=e.target;if(t&&t!==window&&(t.src||t.href)){var u=String(t.src||t.href);if(u.indexOf(location.origin)===0)y('Fayl ochilmadi: '+u.slice(location.origin.length));}else if(!e.filename||e.filename.indexOf(location.origin)===0)y(e.message+' ('+String(e.filename||'').split('/').pop()+':'+e.lineno+')');},true);
+addEventListener('unhandledrejection',function(e){var r=e.reason;y(r&&r.name?r.name+': '+r.message:r);});})();

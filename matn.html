@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="tg.js"></script>
+<script>try{if(!document.documentElement.classList.contains('in-telegram')&&localStorage.getItem('tema')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<title>Matn tozalovchi va tahrirlovchi — StarkVision</title>
+<meta name="description" content="Soʻz, belgi, gap va satrlarni sanash, ortiqcha boʻshliq va dublikat satrlarni olib tashlash, harflar va tutuq belgilarini tartiblash.">
+<link rel="canonical" href="https://starkvision.uz/matn.html">
+<link rel="icon" href="favicon.svg?v=8"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=8"><meta name="theme-color" content="#07080B">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600&display=swap">
+<link rel="stylesheet" href="v.css">
+<link rel="stylesheet" href="vosita.css">
+<link rel="stylesheet" href="fon.css">
+<style>.son{display:flex;flex-wrap:wrap;gap:8px}.son div{flex:1 1 90px;border:1px solid var(--ln);border-radius:12px;padding:8px 10px}.son b{display:block;font-size:22px;color:var(--a)}.son span{font-size:13px;color:var(--t2)}</style>
+</head>
+<body>
+<header><div class="bar vbar"><a class="qayt" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><b>Bosh sahifa</b></a><nav class="vnav"><a href="missiyalar.html">Missiyalar</a></nav><button type="button" class="vthm" id="thm" aria-label="Tun yoki kun rejimi">◐</button></div></header>
+<main class="vm">
+<h1>Matn tozalovchi</h1>
+<div class="q"><label class="f">Matn<textarea id="m" style="min-height:240px" placeholder="Matnni shu yerga yozing yoki qoʻying"></textarea></label><div class="son" id="son" aria-live="polite"></div></div>
+<div class="q"><h2>Bir bosishda</h2><div class="tg" id="am"></div><button class="bt" id="ort" disabled>↶ Orqaga qaytarish</button></div>
+<div class="tg"><button class="bt p" id="nus">Nusxa olish</button><button class="bt" id="yuk">.txt yuklab olish</button><a class="bt" href="alifbo.html">Kirill ⇄ Lotin</a></div>
+<p class="esl">Matn serverga yuborilmaydi — barchasi brauzeringizda ishlanadi.</p>
+</main>
+<footer class="vf"><nav><a href="index.html">Bosh sahifa</a><a href="missiyalar.html">Missiyalar</a><a href="natijalar.html">Natijalarim</a><a href="huquqiy.html">Maxfiylik</a></nav><button type="button" class="xato" data-xato>Xato topdingizmi? Bizga yozing</button><p>© StarkVision</p></footer>
+<script src="v.js"></script>
+<script>
+document.getElementById('thm').onclick=function(){var r=document.documentElement,y=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',y);try{localStorage.setItem('tema',y)}catch(e){}};
+</script>
+
+<script>
+
+const $=V.$,m=$('#m'),T=[];m.value=V.get('matn','');
+const N=['soʻz','belgi','boʻshliqsiz belgi','gap','satr'];
+const son=N.map(n=>{const d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');s.textContent=n;d.append(b,s);$('#son').append(d);return b;});
+function hisob(){const v=m.value,a=[(v.match(/[\p{L}\p{N}]+(?:[’‘ʻʼ'`-][\p{L}\p{N}]*)*/gu)||[]).length,[...v].length,[...v.replace(/\s/g,'')].length,(v.match(/[^.!?…\n]*[\p{L}\p{N}][^.!?…\n]*(?:[.!?…]+|$)/gmu)||[]).length,v?v.split('\n').length:0];a.forEach((n,i)=>son[i].textContent=V.sp(n));V.set('matn',v.slice(0,200000));}
+const q=s=>s.split('\n');
+const A=[['Ortiqcha boʻshliqlar',s=>q(s).map(l=>l.replace(/[ \t\u00a0]+/g,' ').trim()).join('\n').replace(/ +([,.;:!?])/g,'$1')],
+['Boʻsh satrlar',s=>q(s).filter(l=>l.trim()).join('\n')],
+['Takror satrlar',s=>{const b=new Set();return q(s).filter(l=>{const k=l.trim();if(!k)return true;if(b.has(k))return false;b.add(k);return true;}).join('\n');}],
+['KATTA HARF',s=>s.toUpperCase()],['kichik harf',s=>s.toLowerCase()],
+['Sarlavha Harfi',s=>s.toLowerCase().replace(/(^|[^\p{L}\p{N}’‘ʻʼ'`])(\p{L})/gu,(a,o,h)=>o+h.toUpperCase())],
+['Oʻ Gʻ va tutuq belgisi',s=>s.replace(/([OoGg])[’‘ʻʼ'`´]/g,'$1ʻ').replace(/(\p{L})[’‘ʻʼ'`´](?=\p{L})/gu,(a,h)=>/[OoGg]/.test(h)?a:h+'ʼ')],
+['Qoʻshtirnoqlar «»',s=>s.replace(/["“„]([^"“”„\n]*)["”“]/g,'«$1»')]];
+A.forEach(([n,f])=>{const b=document.createElement('button');b.type='button';b.className='bt';b.textContent=n;b.onclick=()=>{if(!m.value){V.toast('Avval matn kiriting');return;}const y=f(m.value);if(y===m.value){V.toast('Oʻzgartiradigan joy topilmadi');return;}T.push(m.value);if(T.length>30)T.shift();m.value=y;$('#ort').disabled=false;hisob();V.used('matn');};$('#am').append(b);});
+$('#ort').onclick=()=>{if(T.length){m.value=T.pop();hisob();}$('#ort').disabled=!T.length;};
+m.oninput=hisob;
+$('#nus').onclick=()=>{if(m.value){V.copy(m.value);V.used('matn');}};
+$('#yuk').onclick=()=>{if(m.value){V.save(new Blob(['\ufeff'+m.value],{type:'text/plain;charset=utf-8'}),'matn.txt');V.used('matn');}};
+hisob();
+</script>
+<script src="fon.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<!doctype html><html lang="uz" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Natijalarim — StarkVision</title><meta name="robots" content="noindex"><link rel="icon" href="favicon.svg?v=8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&display=swap">
+<style>body{margin:0;background:#030812;color:#EEF8FF;font-family:Onest,system-ui,sans-serif}main{max-width:640px;margin:auto;padding:18px 18px 40px}a{color:#38E1FF}h1{font-size:34px;margin:18px 0 6px}
+li{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:14px 16px;margin-top:10px;border:1px solid rgba(120,190,230,.25);border-radius:16px;background:rgba(10,29,56,.7)}ul{padding:0}small{display:block;color:#9DB4CC}b{font-size:20px;white-space:nowrap}</style></head>
+<body><main><a href="index.html">← Bosh sahifa</a><h1>Natijalarim</h1><p id="x"></p><ul id="r"></ul></main>
+<script>var a=[];try{a=JSON.parse(localStorage.getItem('natijalar')||'[]')}catch(e){}
+document.getElementById('x').textContent=a.length?a.length+' ta natija shu qurilmada saqlangan.':'Hali natija yoʻq. Test yechsangiz, shu yerda paydo boʻladi.';
+var r=document.getElementById('r');a.forEach(function(o){var l=document.createElement('li'),s=document.createElement('span'),m=document.createElement('small'),b=document.createElement('b'),d=new Date(o.v),p=function(n){return(n<10?'0':'')+n};
+s.textContent=o.n||o.b;m.textContent=o.b+' · '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());s.appendChild(m);b.textContent=o.t+' / '+o.j;l.appendChild(s);l.appendChild(b);r.appendChild(l)});</script></body></html>

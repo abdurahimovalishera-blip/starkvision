@@ -1,0 +1,81 @@
+<!doctype html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tibbiy yordam — StarkVision</title>
+<style>
+:root{--bg:#eef7f5;--card:#fff;--ink:#0f2b33;--mut:#5b7780;--pr:#0b8f87;--pr2:#066a78;--line:#d5e9e5;--red:#c62828;--amb:#a96400;--grn:#1d7a46}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+body{font:16px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+a{color:var(--pr2)}button,input{font:inherit}button{cursor:pointer}
+.w{max-width:560px;margin:0 auto;padding:0 14px}
+header{background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff;padding:12px 0}
+header .w{display:flex;align-items:center;gap:10px}header a{color:#fff;text-decoration:none;font-size:22px;padding:0 6px}header b{flex:1}
+header button{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px}
+.cross{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,var(--pr),var(--pr2));margin:26px auto 12px;position:relative}
+.cross:before,.cross:after{content:"";position:absolute;background:#fff;border-radius:4px;left:27px;top:16px;width:10px;height:32px}.cross:after{transform:rotate(90deg)}
+h1{text-align:center;font-size:24px}.sub{text-align:center;color:var(--mut);margin:6px 0 18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.btn{display:block;width:100%;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:12px;margin:8px 0;font-weight:600}
+.btn.pr{background:var(--pr2);border-color:var(--pr2);color:#fff}
+input{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff;color:var(--ink)}
+.note{font-size:13px;color:var(--mut)}
+.sos{display:flex;align-items:center;gap:10px;background:#fdecec;border:1px solid #f3c4c4;border-radius:14px;padding:10px 12px;margin:12px 0;font-size:14px}
+.sos a{margin-left:auto;background:var(--red);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:8px 14px;white-space:nowrap}
+nav{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px}
+nav button{flex:1;border:0;background:none;border-radius:10px;padding:9px;color:var(--mut);font-weight:600}nav button.on{background:var(--pr2);color:#fff}
+#chat{display:flex;flex-direction:column;gap:8px;padding:12px 0}
+.m{max-width:88%;padding:10px 13px;border-radius:16px;white-space:pre-line}
+.m.b{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.m.u{background:var(--pr2);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.res{align-self:stretch;background:#fff;border:1px solid var(--line);border-left:6px solid var(--grn);border-radius:14px;padding:13px}
+.res.y{border-left-color:var(--amb)}.res.r{border-left-color:var(--red);background:#fff6f6}
+.res h3{font-size:16px;margin-bottom:6px}.res.y h3{color:var(--amb)}.res.r h3{color:var(--red)}.res.g h3{color:var(--grn)}
+.res p{margin:6px 0}.res ul{padding-left:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{border:1px solid var(--pr);color:var(--pr2);background:#fff;border-radius:999px;padding:7px 13px;font-size:14px}
+.send{position:sticky;bottom:0;background:var(--bg);padding:8px 0 max(10px,env(safe-area-inset-bottom));display:flex;gap:8px}
+.send button{background:var(--pr2);border:0;color:#fff;border-radius:12px;padding:0 16px;font-weight:600}
+.lnk{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;text-decoration:none;font-weight:600}
+.lnk span{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+#fon{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+html{background:var(--bg)}body{background:transparent}.send{background:rgba(238,247,245,.92)}
+.lang{display:flex;gap:2px;background:rgba(255,255,255,.16);border-radius:999px;padding:2px}header .lang button{border:0;background:none;padding:4px 8px;font-size:13px}header .lang button.on{background:#fff;color:var(--pr2)}
+.live{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.live div{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}.live b{display:block;font-size:18px;color:var(--pr2)}.live small{color:var(--mut);font-size:12px}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:8px 0}summary{font-weight:600;cursor:pointer}summary span{float:right;font-size:12px;font-weight:600;color:var(--grn)}summary span.rx{color:var(--amb)}details p{margin-top:8px;font-size:14px}
+nav button{font-size:14px;padding:9px 2px}
+
+.btn[data-k]:not([data-k=Guest])::before{content:"";display:inline-block;width:22px;height:22px;margin-right:10px;vertical-align:-5px;background:center/contain no-repeat}
+.btn[data-k=Google]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cpath%20fill%3D%22%23EA4335%22%20d%3D%22M24%209.5c3.54%200%206.71%201.22%209.21%203.6l6.85-6.85C35.9%202.38%2030.47%200%2024%200%2014.62%200%206.51%205.38%202.56%2013.22l7.98%206.19C12.43%2013.72%2017.74%209.5%2024%209.5z%22/%3E%3Cpath%20fill%3D%22%234285F4%22%20d%3D%22M46.98%2024.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58%202.96-2.26%205.48-4.78%207.18l7.73%206c4.51-4.18%207.09-10.36%207.09-17.65z%22/%3E%3Cpath%20fill%3D%22%23FBBC05%22%20d%3D%22M10.53%2028.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92%2016.46%200%2020.12%200%2024c0%203.88.92%207.54%202.56%2010.78l7.97-6.19z%22/%3E%3Cpath%20fill%3D%22%2334A853%22%20d%3D%22M24%2048c6.48%200%2011.93-2.13%2015.89-5.81l-7.73-6c-2.15%201.45-4.92%202.3-8.16%202.3-6.26%200-11.57-4.22-13.47-9.91l-7.98%206.19C6.51%2042.62%2014.62%2048%2024%2048z%22/%3E%3C/svg%3E")!important}
+.btn[data-k=Telegram]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20240%20240%22%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22120%22%20r%3D%22120%22%20fill%3D%22%23229ED9%22/%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M54%20118l115-44c5-2%2010%201%208%2011l-20%2093c-1%207-5%208-11%205l-30-22-14%2014c-2%202-3%203-6%203l2-31%2056-51c2-2-1-3-4-1l-69%2043-30-9c-6-2-7-6%203-11z%22/%3E%3C/svg%3E")!important}
+.btn[data-k=Phone]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2212%22%20fill%3D%22%2325A55F%22/%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M8%205.5h2l1.2%203-1.5%201.1a8%208%200%200%200%204.7%204.7l1.1-1.5%203%201.2v2c0%20.8-.7%201.5-1.5%201.5C11%2017.200%206.800%2013%206.500%207c0-.8.700-1.500%201.500-1.500z%22/%3E%3C/svg%3E")!important}
+</style>
+<canvas id="fon" aria-hidden="true"></canvas>
+<header><div class="w"><a href="index.html" aria-label="Bosh sahifa">‹</a><b data-l="title">Tibbiy yordam</b><span class="lang"><button data-lg="uz">UZ</button><button data-lg="ru">RU</button><button data-lg="en">EN</button></span><button id="out" hidden data-l="out">Chiqish</button></div></header>
+<main class="w">
+<section id="kir">
+ <img src="img/f-tibbiy.webp" width="720" height="450" alt="Shifokor bemorni tekshirmoqda" style="display:block;width:100%;max-width:520px;height:auto;margin:0 auto 16px;border-radius:20px"><h1 data-l="title"></h1><p class="sub" data-l="sub"></p>
+ <div class="sos"><span data-l="sos"></span><a href="tel:103">103</a></div>
+ <div class="box">
+  <button class="btn pr" data-k="Guest" data-l="guest"></button>
+  
+ </div>
+ <p class="note" data-l="notdoc"></p>
+</section>
+<section id="ich" hidden>
+ <div class="sos"><span id="kim"></span><a href="tel:103">103</a></div>
+ <div class="live" id="live"></div><p class="note" id="tavsiya"></p>
+ <nav><button class="on" data-t="maslahat" data-l="t1"></button><button data-t="dorilar" data-l="t2"></button><button data-t="dori" data-l="t3"></button><button data-t="aloqa" data-l="t4"></button></nav>
+ <div id="maslahat"><div id="chat"></div><div class="chips" id="chips"></div>
+  <form class="send" id="f"><input id="q" autocomplete="off" data-ph="ask"><button data-l="send"></button></form></div>
+ <div id="dorilar" hidden><p style="margin:10px 0"><input id="flt" data-ph="flt"></p><p class="note" data-l="drugnote"></p><div id="royxat"></div></div>
+ <div id="dori" hidden>
+  <div class="box"><b data-l="find"></b><p class="note" data-l="findp"></p><p style="margin:8px 0"><input id="dn" data-ph="dn"></p><button class="btn pr" id="nus" data-l="copy"></button></div>
+  <a class="lnk" href="https://arzonapteka.uz" target="_blank" rel="noopener">Arzon Apteka<span data-l="a1"></span></a>
+  <a class="lnk" href="https://apteka.uz/uz" target="_blank" rel="noopener">Apteka.uz<span data-l="a2"></span></a>
+  <a class="lnk" href="https://osonapteka.uz" target="_blank" rel="noopener">Oson Apteka<span data-l="a3"></span></a>
+  <p class="note" data-l="ref"></p>
+ </div>
+ <div id="aloqa" hidden>
+  <a class="lnk" href="tel:103">103<span data-l="c103"></span></a><a class="lnk" href="tel:1003">1003<span data-l="c1003"></span></a>
+  <p class="note" data-l="priv"></p>
+ </div>
+</section>
+</main>
+<script src="soglik.js"></script>

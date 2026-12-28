@@ -1,0 +1,36 @@
+/* StarkVision — yangi vositalar uchun umumiy koʻrinish */
+:root{--t:#EEF8FF;--t2:#B7CBDD;--p:rgba(10,24,46,.86);--ln:rgba(120,210,235,.24);--in:#071426;--a:#00E8B5;--b:#38D6FF}
+html[data-theme="light"]{--t:#0D1B2A;--t2:#43566B;--p:rgba(255,255,255,.94);--ln:rgba(14,116,144,.24);--in:#fff;--a:#067A62;--b:#0A7C94}
+body{color:var(--t);font-family:Onest,system-ui,sans-serif}
+header .vbar{display:flex;align-items:center;gap:10px;padding:8px 14px;max-width:760px;margin:auto}
+.qayt b{font-weight:600}.vnav{display:flex;gap:4px;margin-left:auto}
+header .vbar nav.vnav{order:0!important;flex:0 0 auto!important}
+.vnav a{min-height:44px;display:flex;align-items:center;padding:0 9px;color:var(--t);text-decoration:none;font-weight:600;font-size:14px}
+.vthm{width:42px;height:42px;border-radius:50%;border:1px solid var(--ln);background:none;color:var(--t);font-size:19px}
+.vm{max-width:760px;margin:auto;padding:16px 16px 34px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.vm h1{margin:0;font-size:clamp(25px,6.4vw,40px)!important}
+.vm h2{font-size:19px;color:var(--t)}
+.q{background:var(--p);border:1px solid var(--ln);border-radius:20px;padding:16px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.m{color:var(--t2);font-size:15px}.esl{color:var(--t2);font-size:14px}
+label.f{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--t2)}
+.vm input:not([type=range]):not([type=file]):not([type=checkbox]),.vm select,.vm textarea{width:100%;min-height:48px;padding:10px 13px;border-radius:12px;border:1.5px solid var(--ln);background:var(--in);color:var(--t);font-size:16px}
+.vm textarea{min-height:110px;resize:vertical}
+.vm input[type=range]{width:100%;min-height:40px;accent-color:var(--a)}
+.tg{display:flex;flex-wrap:wrap;gap:8px}
+.bt{min-height:48px;padding:0 18px;border-radius:24px;border:1.5px solid var(--ln);background:var(--p);color:var(--t);font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;gap:6px}
+.bt.p{background:linear-gradient(100deg,#00E8B5,#38D6FF);color:#03121C;border-color:transparent}
+.bt[aria-selected=true],.bt[aria-pressed=true]{border-color:var(--a);box-shadow:inset 0 0 0 1px var(--a);color:var(--a)}
+.bt:disabled{opacity:.5}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.tabs .bt{padding:6px 8px;font-size:14px;line-height:1.2;text-align:center}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.katta{font:600 40px/1.1 Unbounded,Onest,sans-serif;color:var(--a)}
+.vm table{width:100%;border-collapse:collapse;font-size:15px}.vm td,.vm th{padding:9px 8px;border-bottom:1px solid var(--ln);text-align:left}
+.vm tr.shu{background:rgba(0,232,181,.14)}
+.bar-p{height:10px;border-radius:5px;background:rgba(130,170,200,.22);overflow:hidden}.bar-p i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00E8B5,#38D6FF)}
+.vf{max-width:760px;margin:auto;padding:18px 16px 40px;border-top:1px solid var(--ln);display:grid;gap:10px;justify-items:center;text-align:center;color:var(--t2);font-size:14px}
+.vf nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}.vf a{color:var(--t2);min-height:44px;display:inline-flex;align-items:center;padding:0 10px}.vf .xato{color:var(--t2)}
+@media(max-width:430px){.vnav a{padding:0 6px;font-size:13px}.qayt b{display:none}}
+header .bar.vbar{flex-wrap:nowrap!important;height:auto!important;padding:8px 14px!important}
+header .bar.vbar>.vnav{flex:0 1 auto!important;min-width:0!important;margin:0 0 0 auto!important;width:auto!important;overflow:visible!important}
+header .bar.vbar>.vthm{flex:0 0 40px;width:40px!important;margin:0}
+@media(max-width:400px){header .bar.vbar{gap:6px!important;padding:8px 10px!important}.vnav a{padding:0 5px}}

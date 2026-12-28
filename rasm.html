@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="tg.js"></script>
+<script>try{if(!document.documentElement.classList.contains('in-telegram')&&localStorage.getItem('tema')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<title>3×4 rasm, rasm siqish va format oʻgirish — StarkVision</title>
+<meta name="description" content="Hujjat uchun 3×4 va 3,5×4,5 sm rasm kesish, rasm hajmini kichraytirish, JPG, PNG va WebP oʻgirish. Rasm serverga yuklanmaydi.">
+<link rel="canonical" href="https://starkvision.uz/rasm.html">
+<link rel="icon" href="favicon.svg?v=8"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=8"><meta name="theme-color" content="#07080B">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600&display=swap">
+<link rel="stylesheet" href="v.css">
+<link rel="stylesheet" href="vosita.css">
+<link rel="stylesheet" href="fon.css">
+<style>.ramka{display:grid;justify-content:center}#c{width:min(280px,74vw);height:auto;border:2px solid var(--a);border-radius:8px;touch-action:none;cursor:grab;background:#fff}.pv{max-width:100%;max-height:320px;margin:auto;border-radius:10px}</style>
+</head>
+<body>
+<header><div class="bar vbar"><a class="qayt" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><b>Bosh sahifa</b></a><nav class="vnav"><a href="missiyalar.html">Missiyalar</a></nav><button type="button" class="vthm" id="thm" aria-label="Tun yoki kun rejimi">◐</button></div></header>
+<main class="vm">
+<h1>3×4 rasm va rasm vositalari</h1>
+<div class="tabs" role="tablist"><button class="bt" role="tab" data-t="kes">3×4 rasm</button><button class="bt" role="tab" data-t="siq">Siqish</button><button class="bt" role="tab" data-t="fmt">Format</button></div>
+<div class="q"><button class="bt p" id="tanla">Rasm tanlash</button><input type="file" id="f" accept="image/*" hidden><p class="m" id="info">JPG, PNG yoki WebP rasm tanlang.</p></div>
+<section class="q" id="t-kes" hidden><div class="tg"><button class="bt" data-o="30x40" aria-pressed="true">3×4 sm</button><button class="bt" data-o="35x45" aria-pressed="false">3,5×4,5 sm</button></div>
+<div class="ramka"><canvas id="c" width="300" height="400" aria-label="Rasmni barmoq bilan suring"></canvas></div><label class="f">Kattalashtirish<input type="range" id="zm" min="1" max="4" step="0.01" value="1"></label><p class="m">Rasmni barmoq bilan suring, yuz oʻrtada boʻlsin.</p>
+<div class="tg"><button class="bt p" id="ks">Bitta rasmni yuklash</button><button class="bt" id="vrq">10×15 sm varaqqa joylash</button></div></section>
+<section class="q" id="t-siq" hidden><label class="f">Sifat: <span id="sn">70</span>%<input type="range" id="sf" min="10" max="95" value="70"></label><p class="katta" id="kb" style="font-size:24px">—</p><img id="pv" class="pv" alt="Siqilgan rasm"><button class="bt p" id="sq">Siqilganini yuklash</button></section>
+<section class="q" id="t-fmt" hidden><label class="f">Qaysi formatga<select id="fm"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label><p class="m" id="fi"></p><button class="bt p" id="og">Oʻgirib yuklash</button></section><p class="esl">🔒 Fayllaringiz serverga yuklanmaydi — barchasi brauzeringizda ishlanadi.</p>
+</main>
+<footer class="vf"><nav><a href="index.html">Bosh sahifa</a><a href="missiyalar.html">Missiyalar</a><a href="natijalar.html">Natijalarim</a><a href="huquqiy.html">Maxfiylik</a></nav><button type="button" class="xato" data-xato>Xato topdingizmi? Bizga yozing</button><p>© StarkVision</p></footer>
+<script src="v.js"></script>
+<script>
+document.getElementById('thm').onclick=function(){var r=document.documentElement,y=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',y);try{localStorage.setItem('tema',y)}catch(e){}};
+</script>
+
+<script>
+
+const $=V.$,c=$('#c'),x=c.getContext('2d');let im=null,fayl=null,nom='rasm',ol='30x40',z=1,dx=0,dy=0,blob=null,tm,pvu;
+const kb=n=>n>1048576?(n/1048576).toFixed(2).replace('.',',')+' MB':Math.max(1,Math.round(n/1024))+' KB';
+const yasa=(cv,t,q)=>new Promise((o,n)=>cv.toBlob(b=>b?o(b):n(new Error()),t,q));
+function toliq(oq){const k=Math.min(1,4096/Math.max(im.width,im.height)),t=document.createElement('canvas');t.width=Math.max(1,Math.round(im.width*k));t.height=Math.max(1,Math.round(im.height*k));const g=t.getContext('2d');if(oq){g.fillStyle='#fff';g.fillRect(0,0,t.width,t.height);}g.drawImage(im,0,0,t.width,t.height);return t;}
+function chegara(W,H){const s=Math.max(W/im.width,H/im.height)*z,mx=Math.max(0,(im.width*s-W)/2),my=Math.max(0,(im.height*s-H)/2);dx=Math.max(-mx/s,Math.min(mx/s,dx));dy=Math.max(-my/s,Math.min(my/s,dy));return s;}
+function chiz(g,W,H){const s=chegara(W,H);g.fillStyle='#fff';g.fillRect(0,0,W,H);g.imageSmoothingQuality='high';g.drawImage(im,W/2-im.width*s/2+dx*s,H/2-im.height*s/2+dy*s,im.width*s,im.height*s);}
+function qayta(){if(!im)return;const [w,h]=ol.split('x').map(Number);c.width=600;c.height=Math.round(600*h/w);chiz(x,c.width,c.height);}
+/* 300 dpi: 1 mm = 11.811 px */
+function hujjat(){const [w,h]=ol.split('x').map(Number),t=document.createElement('canvas');t.width=Math.round(w*11.811);t.height=Math.round(h*11.811);chiz(t.getContext('2d'),t.width,t.height);return t;}
+let suv=null;
+c.onpointerdown=e=>{if(!im)return;suv=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId);};
+c.onpointermove=e=>{if(!suv)return;const k=c.width/c.clientWidth,s=Math.max(c.width/im.width,c.height/im.height)*z;dx+=(e.clientX-suv[0])*k/s;dy+=(e.clientY-suv[1])*k/s;suv=[e.clientX,e.clientY];qayta();};
+c.onpointerup=c.onpointercancel=()=>suv=null;
+$('#zm').oninput=e=>{z=+e.target.value;qayta();};
+V.$$('[data-o]').forEach(b=>b.onclick=()=>{ol=b.dataset.o;V.$$('[data-o]').forEach(y=>y.setAttribute('aria-pressed',y===b));qayta();});
+$('#ks').onclick=async()=>{V.save(await yasa(hujjat(),'image/jpeg',.95),nom+'-'+ol+'.jpg');V.used('rasm');};
+$('#vrq').onclick=async()=>{const p=hujjat(),t=document.createElement('canvas');t.width=1772;t.height=1181;const g=t.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,t.width,t.height);const o=24,n=Math.floor((t.width-o)/(p.width+o)),m=Math.floor((t.height-o)/(p.height+o)),x0=(t.width-n*(p.width+o)+o)/2,y0=(t.height-m*(p.height+o)+o)/2;g.strokeStyle='#bbb';for(let i=0;i<n;i++)for(let j=0;j<m;j++){const a=x0+i*(p.width+o),b=y0+j*(p.height+o);g.drawImage(p,a,b);g.strokeRect(a,b,p.width,p.height);}V.save(await yasa(t,'image/jpeg',.95),nom+'-10x15.jpg');V.used('rasm');};
+/* siqish: PNG shaffofligi saqlanishi uchun WebP, qolganida JPG */
+function siq(){clearTimeout(tm);if(!im)return;const q=+$('#sf').value;$('#sn').textContent=q;tm=setTimeout(async()=>{const png=fayl.type==='image/png';blob=await yasa(toliq(!png),png?'image/webp':'image/jpeg',q/100);const f=Math.round((1-blob.size/fayl.size)*100);
+  $('#kb').textContent=kb(fayl.size)+' → '+kb(blob.size)+(f>0?' (−'+f+'%)':' (kichraymadi)');if(pvu)URL.revokeObjectURL(pvu);$('#pv').src=pvu=URL.createObjectURL(blob);},200);}
+$('#sf').oninput=siq;
+$('#sq').onclick=()=>{if(!blob)return;V.save(blob,nom+'-kichik.'+({'image/webp':'webp','image/png':'png'}[blob.type]||'jpg'));V.used('rasm');};
+$('#og').onclick=async()=>{const t=$('#fm').value,b=await yasa(toliq(t==='image/jpeg'),t,.92);if(b.type!==t){V.toast('Bu brauzer shu formatga oʻgira olmaydi');return;}$('#fi').textContent=kb(fayl.size)+' → '+kb(b.size);V.save(b,nom+'.'+{'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[t]);V.used('rasm');};
+let tab='kes';
+function och(t){tab=t;V.$$('[role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));['kes','siq','fmt'].forEach(k=>$('#t-'+k).hidden=k!==t||!im);if(im){if(t==='kes')qayta();if(t==='siq')siq();}}
+V.$$('[role=tab]').forEach(b=>b.onclick=()=>och(b.dataset.t));
+if(['kes','siq','fmt'].includes(location.hash.slice(1)))och(location.hash.slice(1));else och('kes');
+$('#tanla').onclick=()=>$('#f').click();
+$('#f').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);im=i;fayl=f;nom=f.name.replace(/\.[^.]+$/,'')||'rasm';z=1;dx=dy=0;blob=null;$('#zm').value=1;$('#info').textContent=f.name+' · '+i.width+'×'+i.height+' · '+kb(f.size);$('#fi').textContent='';och(tab);};i.onerror=()=>{URL.revokeObjectURL(u);V.toast('Bu rasm ochilmadi');};i.src=u;};
+</script>
+<script src="fon.js" defer></script>
+</body>
+</html>

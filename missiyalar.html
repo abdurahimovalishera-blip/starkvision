@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="tg.js"></script>
+<script>try{if(!document.documentElement.classList.contains('in-telegram')&&localStorage.getItem('tema')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<title>Missiyalar, medallar va sertifikatlar — StarkVision</title>
+<meta name="description" content="Kunlik va umumiy topshiriqlar, yutuq nishonlari va olingan sertifikatlar bir joyda.">
+<link rel="canonical" href="https://starkvision.uz/missiyalar.html">
+<link rel="icon" href="favicon.svg?v=8"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=8"><meta name="theme-color" content="#07080B">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600&display=swap">
+<link rel="stylesheet" href="v.css">
+<link rel="stylesheet" href="vosita.css">
+<link rel="stylesheet" href="fon.css">
+<style>.ms{display:grid;gap:8px}.ms .bosh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.ms b{font-size:16px}.ms small{color:var(--t2);display:block;font-size:14px}
+.hol{color:var(--a);font-weight:700;white-space:nowrap}.ms .bt{justify-self:start;min-height:44px}
+.md{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:620px){.md{grid-template-columns:repeat(4,1fr)}}
+.md button{background:var(--p);border:1px solid var(--ln);border-radius:18px;padding:12px 8px;color:var(--t);display:grid;gap:6px;justify-items:center;align-content:start;text-align:center}
+.md i{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#1d4f7e,#0d5a62);border:1.5px solid rgba(190,240,255,.55);box-shadow:0 0 18px rgba(56,214,255,.35)}
+.md svg{width:64px;height:64px;fill:none;stroke:#F2FEFF;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.md b{font-size:14px;line-height:1.25}.md small{font-size:12.5px;color:var(--t2);line-height:1.35}
+.md .yoq i{filter:grayscale(1);opacity:.35;box-shadow:none}.md .yoq b{color:var(--t2)}</style>
+</head>
+<body>
+<header><div class="bar vbar"><a class="qayt" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><b>Bosh sahifa</b></a><nav class="vnav"><a href="missiyalar.html">Missiyalar</a></nav><button type="button" class="vthm" id="thm" aria-label="Tun yoki kun rejimi">◐</button></div></header>
+<main class="vm">
+<h1>Missiyalar</h1>
+<div class="tabs" role="tablist"><button class="bt" role="tab" data-t="missiyalar">Missiyalar</button><button class="bt" role="tab" data-t="medallar">Medallar</button><button class="bt" role="tab" data-t="sertifikatlar">Sertifikatlar</button></div>
+<section id="t-missiyalar" style="display:grid;gap:12px"><div class="q"><h2>Bugungi topshiriqlar</h2><p class="m" id="kj"></p><div class="bar-p"><i id="kp"></i></div></div><div id="kun" style="display:grid;gap:10px"></div><h2>Umumiy topshiriqlar</h2><div id="um" style="display:grid;gap:10px"></div></section>
+<section id="t-medallar" style="display:grid;gap:12px"><p class="m" id="mj"></p><div class="md" id="md"></div></section>
+<section id="t-sertifikatlar" style="display:grid;gap:12px"><div id="sl" style="display:grid;gap:10px"></div>
+<div class="q"><h2>Sertifikatni tekshirish</h2><label class="f">Sertifikat kodi<input id="kod" placeholder="ALV-XXXXX-2026" autocapitalize="characters" autocomplete="off" maxlength="20"></label><button class="bt p" id="tk">Tekshirish</button><a class="bt" href="sertifikatlar.html">Sertifikat namunalari</a></div></section>
+<p class="m">Natija va yutuqlar hozircha faqat shu qurilmada saqlanadi.</p>
+</main>
+<footer class="vf"><nav><a href="index.html">Bosh sahifa</a><a href="missiyalar.html">Missiyalar</a><a href="natijalar.html">Natijalarim</a><a href="huquqiy.html">Maxfiylik</a></nav><button type="button" class="xato" data-xato>Xato topdingizmi? Bizga yozing</button><p>© StarkVision</p></footer>
+<script src="v.js"></script>
+<script>
+document.getElementById('thm').onclick=function(){var r=document.documentElement,y=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',y);try{localStorage.setItem('tema',y)}catch(e){}};
+</script>
+<script src="pdfyoz.js"></script><script src="hujjat.js"></script>
+<script>
+
+const $=V.$,bugun=V.today();
+const oqi=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}};
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e;};
+const N=oqi('natijalar',[]).filter(o=>o&&V.today(new Date(o.v))===bugun);
+const kun=(V.get('missiya',{}).kunlar||{})[bugun]||{};
+/* [nom, izoh, bajarildi soni, kerak, havola] */
+const KUN=[['1 ta test yeching','Testlar, bellashuv yoki haydovchilik',N.length+(kun.test||0),1,'testlar.html'],
+['1 ta vositadan foydalaning','Istalgan vosita',kun.vosita||0,1,'index.html#vositalar'],
+['Haydovchilik testidan oʻting','Kamida 80% toʻgʻri javob',N.filter(o=>o.b==='Haydovchilik'&&o.t>=o.j*.8).length,1,'avtotest.html'],
+['Kunlik savolga javob bering','Har kuni bitta yangi savol',V.get('kunlik',{})[bugun]?1:0,1,'savol.html']];
+const IZ={vosita:'index.html#vositalar',turli:'index.html#vositalar',kun:'index.html',galaba:'bellashuv.html',ontalik:'bellashuv.html',bellashuv:'bellashuv.html',togri:'bellashuv.html',xarakter:'xarakter.html',rezyume:'rezyume.html',test:'test-tuzish.html'};
+function karta(ota,nom,izoh,n,k,h){const d=el('div',null,'q ms'),b=el('div',null,'bosh'),s=el('span'),bor=Math.min(n,k),p=el('div',null,'bar-p'),i=el('i');
+  s.append(el('b',nom),el('small',izoh));b.append(s,el('span',bor>=k?'✓ Bajarildi':bor+' / '+k,'hol'));i.style.width=(bor/k*100)+'%';p.append(i);d.append(b,p);
+  if(bor<k){const a=el('a',bor?'Davom etish':'Boshlash','bt');a.href=h;d.append(a);}$(ota).append(d);}
+KUN.forEach(m=>karta('#kun',...m));
+const bj=KUN.filter(m=>m[2]>=m[3]).length;$('#kj').textContent=bj+' / '+KUN.length+' bajarildi. Har kuni yangidan boshlanadi.';$('#kp').style.width=bj/KUN.length*100+'%';
+const olgan=b=>V.get('b_'+b[0],null);
+V.NISHON.filter(b=>!olgan(b)).forEach(b=>karta('#um',b[2],'Mukofot: «'+b[1]+'» nishoni',V.cnt(b[3]),b[4],IZ[b[3]]||'index.html'));
+if(!$('#um').children.length)$('#um').append(el('p','Barcha umumiy topshiriqlar bajarilgan.','m'));
+/* Medallar */
+V.NISHON.forEach(b=>{const s=olgan(b),c=el('button',null,s?'':'yoq'),i=el('i'),NS='http://www.w3.org/2000/svg',g=document.createElementNS(NS,'svg');c.type='button';g.setAttribute('viewBox','0 0 120 120');g.setAttribute('aria-hidden','true');
+  (V.BELGI[b[0]]||'').split('|').forEach(d=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);g.append(p);});i.append(g);
+  c.append(i,el('b',b[1]),el('small',s?'Olingan: '+s.split('-').reverse().join('.'):'Qanday olinadi: '+b[2]));if(s)c.onclick=()=>V.medal(b);$('#md').append(c);});
+$('#mj').textContent=V.NISHON.filter(olgan).length+' / '+V.NISHON.length+' nishon olingan. Olingan nishonni bossangiz, u qalqib chiqadi.';
+/* Sertifikatlar */
+const S=V.get('sertifikatlar',[]);
+if(!S.length){const d=el('div',null,'q');d.append(el('h2','Hali sertifikat yoʻq'),el('p','Viktorinada sertifikat olsangiz, u shu roʻyxatda paydo boʻladi.','m'));const a=el('a','Viktorinaga oʻtish','bt');a.href='viktorina.html';d.append(a);$('#sl').append(d);}
+S.forEach(s=>{const d=el('div',null,'q ms');d.append(el('b',s.fan||'Bilimlar viktorinasi'),el('small',[s.ball!=null?s.ball+' ball':'',s.sana||'','№ '+s.id].filter(Boolean).join(' · ')));const t=el('div',null,'tg'),a=el('a','Tekshirish','bt'),y=el('button','Yuklab olish','bt');a.href='sert.html#'+encodeURIComponent(s.id);y.type='button';y.onclick=()=>yukla(s);t.append(a,y);d.append(t);$('#sl').append(d);});
+function yukla(s){HUJJAT.pdf([{t:'StarkVision',a:'c',b:true,s:22,o:40},{t:'SERTIFIKAT',a:'c',b:true,s:34,o:30},{t:s.ism||'',a:'c',b:true,s:24,o:40},{t:(s.fan||'Bilimlar viktorinasi')+(s.ball!=null?' — '+s.ball+' ball':''),a:'c',s:16,o:20},{t:'Kod: '+s.id+(s.sana?'   Sana: '+s.sana:''),a:'c',s:12,o:200},{t:'Haqiqiyligini tekshirish: starkvision.uz/sert.html#'+s.id,a:'c',s:12,o:6}],'sertifikat-'+s.id);}
+$('#tk').onclick=()=>{const k=$('#kod').value.trim().toUpperCase();if(k.length<5){V.toast('Kodni kiriting');return;}location.href='sert.html#'+encodeURIComponent(k);};
+function och(t){V.$$('[role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));['missiyalar','medallar','sertifikatlar'].forEach(k=>$('#t-'+k).style.display=k===t?'grid':'none');}
+V.$$('[role=tab]').forEach(b=>b.onclick=()=>{och(b.dataset.t);history.replaceState(null,'','#'+b.dataset.t);});
+addEventListener('hashchange',()=>och(location.hash.slice(1)||'missiyalar'));
+och(['medallar','sertifikatlar'].includes(location.hash.slice(1))?location.hash.slice(1):'missiyalar');
+</script>
+<script src="fon.js" defer></script>
+</body>
+</html>

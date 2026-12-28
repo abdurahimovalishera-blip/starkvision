@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="tg.js"></script>
+<script>try{if(!document.documentElement.classList.contains('in-telegram')&&localStorage.getItem('tema')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<title>Talaba va abituriyent vositalari — StarkVision</title>
+<meta name="description" content="Kirish imtihoni bali kalkulyatori, CEFR va IELTS darajasi, referat va kurs ishi uchun titul varagʻi.">
+<link rel="canonical" href="https://starkvision.uz/talaba.html">
+<link rel="icon" href="favicon.svg?v=8"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=8"><meta name="theme-color" content="#07080B">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600&display=swap">
+<link rel="stylesheet" href="v.css">
+<link rel="stylesheet" href="vosita.css">
+<link rel="stylesheet" href="fon.css">
+<style>.qogoz{background:#fff;color:#111;border-radius:6px;padding:24px 20px;font:14px/1.5 "Times New Roman",Times,serif;box-shadow:0 18px 40px -20px rgba(0,0,0,.6);min-height:300px}
+@media print{header,.vf,.vm>*:not(.q-p),#fon,#manz,.q-p>h2,#v-toast{display:none!important}html,body{background:#fff!important}.vm{padding:0;display:block;max-width:none}.q-p{border:0;padding:0;background:none}.qogoz{box-shadow:none;padding:0;font-size:14pt}@page{size:A4;margin:20mm 15mm 20mm 25mm}}</style>
+</head>
+<body>
+<header><div class="bar vbar"><a class="qayt" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><b>Bosh sahifa</b></a><nav class="vnav"><a href="missiyalar.html">Missiyalar</a></nav><button type="button" class="vthm" id="thm" aria-label="Tun yoki kun rejimi">◐</button></div></header>
+<main class="vm">
+<h1>Talaba va abituriyent vositalari</h1>
+<div class="tabs" role="tablist"><button class="bt" role="tab" data-t="dtm">Kirish bali</button><button class="bt" role="tab" data-t="til">CEFR / IELTS</button><button class="bt" role="tab" data-t="titul">Titul varagʻi</button></div>
+<section id="t-dtm" class="q"><h2>Toʻgʻri javoblar sonini kiriting</h2><div class="g2" id="dtm"></div><div><div class="katta" id="ball">0</div><p class="m" id="bizoh"></p></div>
+<p class="m">Hisob: majburiy 3 fan (10 tadan savol, har biri 1,1 ball), 1-fan (30 savol × 3,1), 2-fan (30 savol × 2,1). Eng yuqori ball — 189. Milliy sertifikat imtiyozlari bu yerda hisobga olinmaydi.</p></section>
+<section id="t-til" class="q" hidden><h2>IELTS umumiy bali</h2><div class="g2" id="ie"></div><div><div class="katta" id="ib">—</div><p class="m" id="id"></p></div>
+<h2>Milliy CEFR sertifikati (boʻlim ballari, 0–75)</h2><div class="g2" id="mi"></div><div><div class="katta" id="mb">—</div><p class="m" id="md"></p></div>
+<h2>Daraja jadvali</h2><table><thead><tr><th>Daraja</th><th>Milliy (oʻrtacha)</th><th>IELTS</th></tr></thead><tbody><tr data-d="B1"><td>B1</td><td>38–50</td><td>4.0–5.0</td></tr><tr data-d="B2"><td>B2</td><td>51–64</td><td>5.5–6.5</td></tr><tr data-d="C1"><td>C1</td><td>65–75</td><td>7.0–8.0</td></tr><tr data-d="C2"><td>C2</td><td>—</td><td>8.5–9.0</td></tr></tbody></table><p class="m">Jadval taxminiy moslikni koʻrsatadi. Qabul shartlarini rasmiy eʼlondan tekshiring.</p></section>
+<section id="t-titul" hidden><div class="q"><div class="g2" id="tf"></div></div></section>
+<div class="q q-p" id="tp" hidden><h2>Koʻrinishi</h2><div class="qogoz" id="q"></div></div>
+<div id="tt" hidden><div class="tg"><button class="bt p" id="pdf">PDF yuklab olish</button><button class="bt" id="docx">Word (.docx)</button><button class="bt" id="chop">Chop etish</button><button class="bt" id="nus">Nusxa olish</button></div></div><p class="esl">🔒 Fayllaringiz serverga yuklanmaydi — barchasi brauzeringizda ishlanadi.</p>
+</main>
+<footer class="vf"><nav><a href="index.html">Bosh sahifa</a><a href="missiyalar.html">Missiyalar</a><a href="natijalar.html">Natijalarim</a><a href="huquqiy.html">Maxfiylik</a></nav><button type="button" class="xato" data-xato>Xato topdingizmi? Bizga yozing</button><p>© StarkVision</p></footer>
+<script src="v.js"></script>
+<script>
+document.getElementById('thm').onclick=function(){var r=document.documentElement,y=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',y);try{localStorage.setItem('tema',y)}catch(e){}};
+</script>
+<script src="pdfyoz.js"></script><script src="hujjat.js"></script>
+<script>
+
+const $=V.$;let B=[],NOM='titul';
+function maydon(ota,id,nom,o){const l=document.createElement('label');l.className='f';l.textContent=nom;const e=document.createElement(o&&o.sel?'select':'input');e.id=id;
+  if(o&&o.sel)o.sel.forEach(x=>{const p=document.createElement('option');p.textContent=x;e.append(p);});else if(o){Object.assign(e,o);}l.append(e);$(ota).append(l);return e;}
+const son=(e,max)=>{let n=parseFloat(String(e.value).replace(',','.'));return isNaN(n)?null:Math.min(max,Math.max(0,n));};
+/* DTM */
+const F=[['m1','Ona tili (0–10)',10,1.1],['m2','Matematika (0–10)',10,1.1],['m3','Oʻzbekiston tarixi (0–10)',10,1.1],['f1','1-mutaxassislik fani (0–30)',30,3.1],['f2','2-mutaxassislik fani (0–30)',30,2.1]];
+function dtm(){let s=0,m=0;F.forEach(f=>{const n=Math.floor(son($('#'+f[0]),f[2])||0);s+=n*f[3];if(f[0][0]==='m')m+=n*f[3];});$('#ball').textContent=s.toFixed(1).replace('.',',')+' / 189';$('#bizoh').textContent='Majburiy fanlar: '+m.toFixed(1).replace('.',',')+' · Mutaxassislik: '+(s-m).toFixed(1).replace('.',',');V.set('dtm',F.map(f=>$('#'+f[0]).value));}
+F.forEach((f,i)=>{const e=maydon('#dtm',f[0],f[1],{type:'number',min:0,max:f[2],inputMode:'numeric'});e.value=V.get('dtm',[])[i]||'';e.oninput=dtm;});dtm();
+/* Til */
+const N=['Listening','Reading','Writing','Speaking'];
+const jad=d=>V.$$('tr[data-d]').forEach(r=>r.classList.toggle('shu',r.dataset.d===d));
+function ielts(){const a=N.map((x,i)=>son($('#ie'+i),9));if(a.some(x=>x===null)){$('#ib').textContent='—';$('#id').textContent='Toʻrtta boʻlim balini kiriting.';return;}
+  const o=Math.floor((a.reduce((s,x)=>s+x,0)/4)*2+0.5)/2,d=o>=8.5?'C2':o>=7?'C1':o>=5.5?'B2':o>=4?'B1':'B1 dan past';$('#ib').textContent=o.toFixed(1)+' · '+d;$('#id').textContent='Oʻrtacha ball eng yaqin 0,5 gacha yaxlitlandi.';jad(d);}
+function milliy(){const a=N.map((x,i)=>son($('#mi'+i),75));if(a.some(x=>x===null)){$('#mb').textContent='—';$('#md').textContent='Toʻrtta boʻlim balini kiriting.';return;}
+  const o=a.reduce((s,x)=>s+x,0)/4,d=o>=65?'C1':o>=51?'B2':o>=38?'B1':'';$('#mb').textContent=o.toFixed(2).replace('.',',')+(d?' · '+d:'');$('#md').textContent=d?'Daraja toʻrt boʻlimning oʻrtachasi boʻyicha.':'38 dan past oʻrtacha bilan sertifikat berilmaydi.';jad(d);}
+N.forEach((x,i)=>{maydon('#ie','ie'+i,x+' (0–9)',{type:'number',min:0,max:9,step:.5,inputMode:'decimal'}).oninput=ielts;maydon('#mi','mi'+i,x,{type:'number',min:0,max:75,inputMode:'numeric'}).oninput=milliy;});ielts();milliy();
+/* Titul */
+const M=[['vaz','Vazirlik','Oʻzbekiston Respublikasi Oliy taʼlim, fan va innovatsiyalar vazirligi'],['otm','OTM nomi'],['fak','Fakultet'],['kaf','Kafedra'],['tur','Ish turi',{sel:['REFERAT','KURS ISHI','MUSTAQIL ISH','BITIRUV MALAKAVIY ISHI']}],['fan','Fan nomi'],['mavzu','Mavzu'],['talaba','Talaba F.I.O.'],['guruh','Guruh'],['rahbar','Ilmiy rahbar F.I.O.'],['shahar','Shahar'],['yil','Yil',String(new Date().getFullYear())]];
+const S=V.get('titul',{});
+function titul(){const v={};M.forEach(m=>{v[m[0]]=$('#t_'+m[0]).value.trim();S[m[0]]=v[m[0]];v[m[0]]=v[m[0]]||'______________';});V.set('titul',S);
+  B=[{t:v.vaz.toUpperCase(),a:'c',b:true,s:13},{t:v.otm.toUpperCase(),a:'c',b:true,o:8},{t:v.fak+' fakulteti\n'+v.kaf+' kafedrasi',a:'c',o:8},{t:'«'+v.fan+'» fanidan',a:'c',o:90},{t:v.tur,a:'c',b:true,s:28,o:12},{t:'Mavzu: '+v.mavzu,a:'c',b:true,s:16,o:14},{t:'Bajardi: '+v.talaba+'\nGuruh: '+v.guruh+'\nIlmiy rahbar: '+v.rahbar,ong:true,o:110},{t:v.shahar+' — '+v.yil,a:'c',o:130}];
+  NOM='titul-'+V.today();HUJJAT.korsat($('#q'),B);}
+M.forEach(m=>{const e=maydon('#tf','t_'+m[0],m[1],m[2]&&m[2].sel?m[2]:null);const d=S[m[0]]!=null?S[m[0]]:(typeof m[2]==='string'?m[2]:'');if(d)e.value=d;e.oninput=titul;e.onchange=titul;});titul();
+function och(t){V.$$('[role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));['dtm','til','titul'].forEach(k=>$('#t-'+k).hidden=k!==t);$('#tp').hidden=$('#tt').hidden=t!=='titul';}
+V.$$('[role=tab]').forEach(b=>b.onclick=()=>{och(b.dataset.t);history.replaceState(null,'','#'+b.dataset.t);V.used('talaba');});
+och(['til','titul'].includes(location.hash.slice(1))?location.hash.slice(1):'dtm');
+$('#pdf').onclick=()=>HUJJAT.pdf(B,NOM);$('#docx').onclick=()=>HUJJAT.docx(B,NOM);$('#chop').onclick=()=>{try{window.print()}catch(e){V.toast('Chop etish ochilmadi. PDF yuklab oling')}};$('#nus').onclick=()=>V.copy(HUJJAT.matn(B));
+</script>
+<script src="fon.js" defer></script>
+</body>
+</html>

@@ -1,1 +1,1 @@
-# starkvision
+# abdurahimovalishera-blip.github.io

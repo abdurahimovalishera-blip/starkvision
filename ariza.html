@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="tg.js"></script>
+<script>try{if(!document.documentElement.classList.contains('in-telegram')&&localStorage.getItem('tema')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<title>Ariza va hujjat konstruktori — StarkVision</title>
+<meta name="description" content="Ishga kirish va ishdan boʻshash arizasi, ijara shartnomasi loyihasi va tilxat: maydonlarni toʻldiring, PDF yoki Word qilib oling.">
+<link rel="canonical" href="https://starkvision.uz/ariza.html">
+<link rel="icon" href="favicon.svg?v=8"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=8"><meta name="theme-color" content="#07080B">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600&display=swap">
+<link rel="stylesheet" href="v.css">
+<link rel="stylesheet" href="vosita.css">
+<link rel="stylesheet" href="fon.css">
+<style>.qogoz{background:#fff;color:#111;border-radius:6px;padding:24px 20px;font:14px/1.5 "Times New Roman",Times,serif;box-shadow:0 18px 40px -20px rgba(0,0,0,.6);min-height:300px}
+@media print{header,.vf,.vm>*:not(.q-p),#fon,#manz,.q-p>h2,#v-toast{display:none!important}html,body{background:#fff!important}.vm{padding:0;display:block;max-width:none}.q-p{border:0;padding:0;background:none}.qogoz{box-shadow:none;padding:0;font-size:14pt}@page{size:A4;margin:20mm 15mm 20mm 25mm}}</style>
+</head>
+<body>
+<header><div class="bar vbar"><a class="qayt" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><b>Bosh sahifa</b></a><nav class="vnav"><a href="missiyalar.html">Missiyalar</a></nav><button type="button" class="vthm" id="thm" aria-label="Tun yoki kun rejimi">◐</button></div></header>
+<main class="vm">
+<h1>Ariza va hujjat konstruktori</h1>
+<div class="tg" id="tur" role="tablist"></div>
+<div class="q"><div class="g2" id="forma"></div><button class="bt" id="toza">Maydonlarni tozalash</button></div>
+<div class="q q-p"><h2>Koʻrinishi</h2><div class="qogoz" id="q" aria-live="polite"></div></div>
+<div class="tg"><button class="bt p" id="pdf">PDF yuklab olish</button><button class="bt" id="docx">Word (.docx)</button><button class="bt" id="chop">Chop etish</button><button class="bt" id="nus">Nusxa olish</button></div>
+<p class="m">Bu namunaviy matnlar. Muhim hujjatni, ayniqsa ijara shartnomasini, imzolashdan oldin yurist yoki notarius bilan tekshiring.</p><p class="esl">🔒 Fayllaringiz serverga yuklanmaydi — barchasi brauzeringizda ishlanadi.</p>
+</main>
+<footer class="vf"><nav><a href="index.html">Bosh sahifa</a><a href="missiyalar.html">Missiyalar</a><a href="natijalar.html">Natijalarim</a><a href="huquqiy.html">Maxfiylik</a></nav><button type="button" class="xato" data-xato>Xato topdingizmi? Bizga yozing</button><p>© StarkVision</p></footer>
+<script src="v.js"></script>
+<script>
+document.getElementById('thm').onclick=function(){var r=document.documentElement,y=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',y);try{localStorage.setItem('tema',y)}catch(e){}};
+</script>
+<script src="pdfyoz.js"></script><script src="hujjat.js"></script>
+<script>
+
+const $=V.$,OY=V.OY;
+const san=v=>{if(!v)return '«___» __________ 20___-yil';const [y,m,d]=v.split('-').map(Number);return y+'-yil '+d+'-'+OY[m-1];};
+const T={
+ishga:{n:'Ishga kirish arizasi',f:[['kimga','Kimga (rahbar F.I.O.)'],['tashkilot','Tashkilot nomi'],['kim','Sizning F.I.O.'],['manzil','Yashash manzilingiz'],['tel','Telefon'],['lavozim','Lavozim'],['boshlash','Ish boshlash sanasi','date'],['sana','Ariza sanasi','date']],
+ b:v=>[{t:v.tashkilot+' rahbari\n'+v.kimga+'ga\n'+v.manzil+'da yashovchi\n'+v.kim+' tomonidan\nTel.: '+v.tel,ong:true},{t:'ARIZA',a:'c',b:true,o:30},{t:'Meni '+san(v.boshlash)+'dan boshlab '+v.lavozim+' lavozimiga ishga qabul qilishingizni soʻrayman.',a:'j',i:true,o:16},{t:'Sana: '+san(v.sana),o:40},{t:'Imzo: ______________     '+v.kim,o:16}]},
+boshash:{n:'Ishdan boʻshash arizasi',f:[['kimga','Kimga (rahbar F.I.O.)'],['tashkilot','Tashkilot nomi'],['kim','Sizning F.I.O.'],['lavozim','Lavozimingiz'],['kun','Qaysi sanadan boʻshaysiz','date'],['sana','Ariza sanasi','date']],
+ eslatma:'Odatda ish beruvchi kamida ikki hafta oldin yozma ogohlantiriladi.',
+ b:v=>[{t:v.tashkilot+' rahbari\n'+v.kimga+'ga\n'+v.lavozim+'\n'+v.kim+' tomonidan',ong:true},{t:'ARIZA',a:'c',b:true,o:30},{t:'Meni egallab turgan '+v.lavozim+' lavozimimdan '+san(v.kun)+'dan oʻz xohishimga koʻra ozod qilishingizni soʻrayman.',a:'j',i:true,o:16},{t:'Sana: '+san(v.sana),o:40},{t:'Imzo: ______________     '+v.kim,o:16}]},
+ijara:{n:'Ijara shartnomasi (loyiha)',f:[['shahar','Shahar yoki tuman'],['sana','Shartnoma sanasi','date'],['beruvchi','Ijaraga beruvchi (F.I.O. yoki tashkilot)'],['oluvchi','Ijarachi (F.I.O. yoki tashkilot)'],['obyekt','Ijaraga beriladigan mulk va manzili','area'],['maydon','Maydoni, kv.m'],['haq','Oylik ijara haqi, soʻm'],['kun','Toʻlov muddati (har oyning sanasi)'],['dan','Boshlanish sanasi','date'],['gacha','Tugash sanasi','date'],['r1','Beruvchi rekvizitlari','area'],['r2','Ijarachi rekvizitlari','area']],
+ b:v=>[{t:'IJARA SHARTNOMASI (loyiha)',a:'c',b:true},{t:v.shahar+'                                                  '+san(v.sana),o:10},
+  {t:v.beruvchi+' (keyingi oʻrinlarda — Ijaraga beruvchi) bir tomondan va '+v.oluvchi+' (keyingi oʻrinlarda — Ijarachi) ikkinchi tomondan ushbu shartnomani quyidagilar toʻgʻrisida tuzdilar:',a:'j',i:true,o:12},
+  {t:'1. Shartnoma predmeti',b:true,o:12},{t:'1.1. Ijaraga beruvchi quyidagi mulkni vaqtincha foydalanishga beradi, Ijarachi esa qabul qiladi: '+v.obyekt+'. Umumiy maydoni: '+v.maydon+' kv.m.',a:'j',i:true},
+  {t:'2. Ijara haqi va hisob-kitob',b:true,o:12},{t:'2.1. Oylik ijara haqi '+v.haq+' soʻm. Toʻlov har oyning '+v.kun+'-sanasigacha amalga oshiriladi.\n2.2. Kommunal xizmatlar haqi alohida kelishuvga koʻra toʻlanadi.',a:'j'},
+  {t:'3. Tomonlarning majburiyatlari',b:true,o:12},{t:'3.1. Ijaraga beruvchi mulkni foydalanishga yaroqli holatda topshirish dalolatnomasi bilan beradi.\n3.2. Ijarachi mulkdan maqsadiga muvofiq foydalanadi, uni asraydi va haqni oʻz vaqtida toʻlaydi.\n3.3. Qayta taʼmirlash va uchinchi shaxsga berish faqat yozma rozilik bilan amalga oshiriladi.',a:'j'},
+  {t:'4. Amal qilish muddati va boshqa shartlar',b:true,o:12},{t:'4.1. Shartnoma '+san(v.dan)+'dan '+san(v.gacha)+'gacha amal qiladi.\n4.2. Tomonlardan biri shartnomani bekor qilmoqchi boʻlsa, ikkinchisini kamida bir oy oldin yozma ogohlantiradi.\n4.3. Nizolar muzokara yoʻli bilan, kelishilmasa sud tartibida hal etiladi.\n4.4. Shartnoma qonunchilikda belgilangan tartibda roʻyxatdan oʻtkaziladi va ikki nusxada tuziladi.',a:'j'},
+  {t:'Ijaraga beruvchi:\n'+v.beruvchi+'\n'+v.r1+'\nImzo: ______________',o:24},{t:'Ijarachi:\n'+v.oluvchi+'\n'+v.r2+'\nImzo: ______________',o:18}]},
+tilxat:{n:'Tilxat',f:[['shahar','Shahar yoki tuman'],['sana','Sana','date'],['kim','Oluvchi F.I.O.'],['pas','Oluvchining hujjati (seriya va raqam)'],['manzil','Oluvchining manzili'],['beruvchi','Beruvchi F.I.O.'],['summa','Summa (raqam va soʻz bilan) yoki buyum'],['muddat','Qaytarish muddati','date']],
+ b:v=>[{t:'TILXAT',a:'c',b:true},{t:v.shahar+'                                                  '+san(v.sana),o:14},{t:'Men, '+v.kim+' (hujjat: '+v.pas+', manzil: '+v.manzil+'), '+v.beruvchidan+'dan '+v.summa+' qarzga oldim va uni '+san(v.muddat)+'gacha toʻliq qaytarish majburiyatini olaman.',a:'j',i:true,o:16},{t:'Pulni (buyumni) toʻliq qabul qilib oldim.',i:true,o:6},{t:'Oluvchi: ______________     '+v.kim,o:36},{t:'Beruvchi: ______________     '+v.beruvchi,o:14},{t:'Guvohlar: ______________ , ______________',o:14}]}
+};
+let tur=V.get('ariza_tur','ishga'),B=[],NOM='ariza';if(!T[tur])tur='ishga';
+const D=V.get('ariza',{});
+function yangi(){const v={};T[tur].f.forEach(f=>{const e=$('#f_'+f[0]);v[f[0]]=f[2]==='date'?e.value:(e.value.trim()||'______________');});v.beruvchidan=v.beruvchi;B=T[tur].b(v);NOM=tur+'-'+V.today();HUJJAT.korsat($('#q'),B);D[tur]={};T[tur].f.forEach(f=>D[tur][f[0]]=$('#f_'+f[0]).value);V.set('ariza',D);}
+function chiz(){
+  V.$$('#tur button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===tur));const F=$('#forma');F.textContent='';
+  T[tur].f.forEach(f=>{const l=document.createElement('label');l.className='f';l.textContent=f[1];const e=document.createElement(f[2]==='area'?'textarea':'input');if(f[2]==='date')e.type='date';e.id='f_'+f[0];e.value=(D[tur]||{})[f[0]]||'';e.oninput=yangi;l.append(e);F.append(l);});
+  if(T[tur].eslatma){const p=document.createElement('p');p.className='m';p.textContent=T[tur].eslatma;F.append(p);}
+  yangi();
+}
+Object.keys(T).forEach(k=>{const b=document.createElement('button');b.className='bt';b.type='button';b.role='tab';b.dataset.k=k;b.textContent=T[k].n;b.onclick=()=>{tur=k;V.set('ariza_tur',k);chiz();};$('#tur').append(b);});
+$('#toza').onclick=()=>{D[tur]={};chiz();};
+$('#pdf').onclick=()=>HUJJAT.pdf(B,NOM);$('#docx').onclick=()=>HUJJAT.docx(B,NOM);$('#chop').onclick=()=>{try{window.print()}catch(e){V.toast('Chop etish ochilmadi. PDF yuklab oling')}};$('#nus').onclick=()=>V.copy(HUJJAT.matn(B));
+['pdf','docx','chop','nus'].forEach(i=>$('#'+i).addEventListener('click',()=>V.used('ariza')));
+chiz();
+</script>
+<script src="fon.js" defer></script>
+</body>
+</html>

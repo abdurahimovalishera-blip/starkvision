@@ -1,0 +1,60 @@
+{
+  "name": "StarkVision — bepul vositalar va bilim bellashuvi",
+  "short_name": "StarkVision",
+  "description": "Hujjat, PDF, rasm va hisob vositalari, bilim bellashuvi va tibbiy yordam.",
+  "lang": "uz",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#030812",
+  "theme_color": "#030812",
+  "icons": [
+    {
+      "src": "/icon-192.png?v=8",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png?v=8",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-mask.png?v=8",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/apple-touch-icon.png?v=8",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg?v=8",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Vositalar",
+      "url": "/#vositalar"
+    },
+    {
+      "name": "Bilim bellashuvi",
+      "url": "/bilim.html"
+    },
+    {
+      "name": "Tibbiy yordam",
+      "url": "/soglik.html"
+    },
+    {
+      "name": "Summa soʻz bilan",
+      "url": "/summa.html"
+    }
+  ]
+}

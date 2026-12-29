@@ -13,7 +13,7 @@ const css=document.createElement('style');css.textContent=`
 .mn-p{right:10px;left:10px;border-radius:20px;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px}.mn-p a{padding:13px;border-radius:12px;background:rgba(255,255,255,.08);text-align:center}
 @media(max-width:720px){body.mn-past{padding-bottom:70px}}`;document.head.append(css);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
-const IK={'index.html#donate':'M12 20l-7-7a4.5 4.5 0 016.5-6l.5.5.5-.5a4.5 4.5 0 016.5 6z','index.html#contact':'M4 6h16v12H4zM4 7l8 6 8-6','vositalar.html':'M14 7l3-3 3 3-3 3M17 4v6M4 20l8-8M5 5l5 5','bilim.html':'M8 4h8v5a4 4 0 01-8 0zM8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M8 20h8','soglik.html':'M9 4h6v5h5v6h-5v5H9v-5H4V9h5z','avtotest.html':'M4 15l2-6h12l2 6v4H4zM7 19v2M17 19v2M7 15h.01M17 15h.01','yana':'M5 12h.01M12 12h.01M19 12h.01'};
+const IK={'index.html#donate':'M12 20l-7-7a4.5 4.5 0 016.5-6l.5.5.5-.5a4.5 4.5 0 016.5 6z','index.html#contact':'M4 6h16v12H4zM4 7l8 6 8-6','bilim.html':'M8 4h8v5a4 4 0 01-8 0zM8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M8 20h8','soglik.html':'M9 4h6v5h5v6h-5v5H9v-5H4V9h5z','yana':'M5 12h.01M12 12h.01M19 12h.01'};
 let bor=[],ochiq=null;
 const link=a=>{const l=el('a','',a.textContent);l.href=a.getAttribute('href');return l};
 const ikon=(k,nom,href)=>{const e=el(href?'a':'button');if(href)e.href=href;e.innerHTML='<svg viewBox="0 0 24 24"><path d="'+IK[k]+'"/></svg>';e.append(el('span','',nom));return e};

@@ -4,8 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI Taqdimot yaratuvchi — StarkVision</title>
+<link rel="canonical" href="https://starkvision.uz/taqdimot.html"><link rel="manifest" href="manifest.json">
 
-<meta name="description" content="Mavzuni yozing — sunʼiy intellekt bir necha soniyada tayyor taqdimot (PowerPoint va PDF) tuzib beradi. Bepul.">
+<meta name="description" content="Mavzuni yozing — sunʼiy intellekt bir necha soniyada tayyor taqdimot (PowerPoint va PDF) tuzib beradi. Kuniga 2 ta bepul.">
 <meta name="theme-color" content="#030812">
 <link rel="icon" href="favicon.svg?v=8" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -105,6 +106,7 @@ select{width:100%;border:1px solid var(--line2);background:var(--bg);color:var(-
 .slide.title-slide{justify-content:center;align-items:flex-start}
 .slide .st{font:700 clamp(22px,4.2vw,40px)/1.12 var(--f-d);letter-spacing:-.02em;margin:0}
 .slide.title-slide .st{color:#fff}
+#stage .slide .st{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important}
 .slide .ssub{margin:14px 0 0;font-size:clamp(13px,2.2vw,20px);opacity:.92}
 .slide.title-slide .ssub{color:rgba(255,255,255,.92)}
 .slide .bar2{width:64px;height:6px;border-radius:3px;margin:10px 0 0}
@@ -153,16 +155,28 @@ footer a{text-decoration:none}
 </style>
 <style id="nav-fix">@media(max-width:900px){header .wrap{padding-left:16px!important;padding-right:16px!important}}header nav,.bar nav,.top nav{min-width:0;overflow-x:auto;scrollbar-width:none}header nav::-webkit-scrollbar,.bar nav::-webkit-scrollbar{display:none}header nav a,.bar nav a{white-space:nowrap;flex:none}@media(min-width:900px) and (max-width:1439px){header nav a{padding-left:9px!important;padding-right:9px!important;font-size:13.5px!important}}@media(min-width:1200px){header .bar{width:auto!important;max-width:min(1440px,calc(100% - 40px))!important}}</style>
 <link rel="stylesheet" href="fon.css">
+<style id="tepa">
+.bar .thm{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:var(--glass);color:var(--tx);display:grid;place-items:center;cursor:pointer;padding:0}.bar .thm svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bar .thm .sun,html[data-theme="light"] .bar .thm .moon{display:none}html[data-theme="light"] .bar .thm .sun{display:block}
+.bar .langs{display:flex;flex:none;padding:3px;border:1px solid var(--line2);border-radius:999px;background:var(--glass)}.bar .langs button{border:0;background:none;min-height:36px;padding:0 10px;border-radius:999px;font:500 12.5px var(--f-m);color:var(--tx2);cursor:pointer}.bar .langs button[aria-pressed="true"]{background:var(--tx);color:var(--bg)}
+.bar nav a{display:inline-flex;align-items:center;min-height:40px}
+@media(max-width:980px){header .bar{flex-wrap:wrap;gap:8px!important}header .bar nav{order:9;flex:1 0 100%;display:flex!important;flex-wrap:wrap!important;justify-content:flex-start;gap:0 2px!important;overflow:visible}header .bar nav a{width:auto!important;padding:6px 10px!important}header .bar .thm{margin-left:auto}}
+@media(max-width:560px){header .bar .logo{display:none!important}}
+</style>
 </head>
 <body>
 <header>
   <div class="wrap bar">
     <a class="logo" href="index.html"><span class="mk"></span><b>StarkVision</b></a>
     <nav>
-      <a href="bilim.html">Bellashuv</a>
-                  <a href="index.html#donate">Donat</a>
+      <a href="bilim.html">Bilim bellashuvi</a>
+      <a href="missiyalar.html">Missiyalar</a>
+      <a href="soglik.html">Tibbiy yordam</a>
+      <a href="index.html#donate">Donat</a>
       <a href="index.html#contact">Aloqa</a>
     </nav>
+    <button class="thm" id="thm" type="button" aria-label="Oq / qora rejim"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1-8.313-12.454z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m8-9v1m8 8h1m-9 8v1M5.6 5.6l.7.7m12.1-.7l-.7.7m0 11.4l.7.7m-12.1-.7l-.7.7"/></svg></button>
+    <div class="langs" role="group" aria-label="Til / Language"><button type="button" data-lang="uz">UZ</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="ru">RU</button></div>
     <div class="acctwrap">
       <button class="acctbtn" id="loginBtn" type="button" hidden><i class="ti ti-brand-telegram"></i><span>Kirish</span></button>
       <div class="acctbox" id="acctBox" hidden><span class="acctbadge" id="acctBadge"></span><button class="acctout" id="logoutBtn" type="button" title="Chiqish"><i class="ti ti-logout"></i></button></div>
@@ -173,7 +187,7 @@ footer a{text-decoration:none}
   <section class="hero wrap">
     <img class="bimg" src="img/f-taqdimot.webp" width="720" height="450" alt="" fetchpriority="low"><p class="eyebrow">AI Taqdimot</p>
     <h1>Mavzuni yozing — taqdimot tayyor</h1>
-    <p class="lead">Sunʼiy intellekt bir necha soniyada toʻliq taqdimot tuzib beradi. Koʻrib chiqing, tahrirlang va PowerPoint yoki PDF koʻrinishida yuklab oling. Mutlaqo bepul.</p>
+    <p class="lead">Sunʼiy intellekt bir necha soniyada toʻliq taqdimot tuzib beradi. Koʻrib chiqing, tahrirlang va PowerPoint yoki PDF koʻrinishida yuklab oling. Kuniga 2 ta taqdimot bepul.</p>
   </section>
 
   <section class="wrap">
@@ -219,7 +233,7 @@ footer a{text-decoration:none}
         </div>
       </div>
       <button class="go" id="go" type="submit"><i class="ti ti-sparkles"></i>Taqdimot yaratish</button>
-      <p class="hint"><i class="ti ti-bolt"></i>Bepul: kuniga 2 ta (yengil suv belgisi bilan). Faktlarni, sana va raqamlarni yuklashdan oldin bir koʻzdan kechiring.</p>
+      <p class="hint"><i class="ti ti-bolt"></i>Kuniga 2 ta bepul (yengil suv belgisi bilan). Cheksiz va suv belgisisiz: obuna, 15 000 soʻm / oy. Yuklashdan oldin fakt, sana va raqamlarni tekshiring.</p>
       <div class="err" id="err" hidden></div>
       <div class="ob" id="obBox" hidden><i class="ti ti-crown"></i><div><b id="obTitle">Obuna — suv belgisisiz, cheksiz</b><p id="obText">15 000 soʻm / oy. Obunachilar uchun taqdimotlar suv belgisisiz va kunlik cheklovsiz.</p><button type="button" id="obBtn">Batafsil</button></div></div>
     </form>
@@ -276,7 +290,7 @@ footer a{text-decoration:none}
   <h3>Obuna berish (admin)</h3>
   <p>Foydalanuvchining Telegram ID raqamini va kun sonini kiriting.</p>
   <div class="adminrow">
-    <input id="admId" inputmode="numeric" placeholder="Telegram ID (masalan 2007592379)">
+    <input id="admId" inputmode="numeric" placeholder="Telegram ID (masalan 123456789)">
     <input id="admDays" inputmode="numeric" placeholder="Kun (30)" style="flex:0 0 90px">
   </div>
   <p id="admMsg" style="min-height:1.1em;margin-top:8px"></p>
@@ -582,6 +596,21 @@ footer a{text-decoration:none}
 })();
 </script>
 
+<script>
+/* Til va tema: bosh sahifa bilan bitta kalitlar («lang», «tema»). Foydalanuvchi matni va tayyor slaydlar tarjima qilinmaydi */
+(function(){
+  var L={"Bilim bellashuvi":["Knowledge contest","Турнир знаний"],"Missiyalar":["Missions","Миссии"],"Tibbiy yordam":["Medical help","Медпомощь"],"Donat":["Donate","Донат"],"Aloqa":["Contact","Контакты"],"Kirish":["Sign in","Войти"],"Chiqish":["Sign out","Выйти"],"AI Taqdimot":["AI Slides","AI-презентация"],"Mavzuni yozing — taqdimot tayyor":["Type a topic — your slides are ready","Введите тему — презентация готова"],"Sunʼiy intellekt bir necha soniyada toʻliq taqdimot tuzib beradi. Koʻrib chiqing, tahrirlang va PowerPoint yoki PDF koʻrinishida yuklab oling. Kuniga 2 ta taqdimot bepul.":["AI builds a full presentation in seconds. Review it, edit it and download it as PowerPoint or PDF. 2 presentations a day are free.","ИИ за несколько секунд составит полную презентацию. Просмотрите, отредактируйте и скачайте в PowerPoint или PDF. 2 презентации в день бесплатно."],"Mavzu":["Topic","Тема"],"Til":["Slide language","Язык слайдов"],"Oʻzbekcha":["Uzbek","Узбекский"],"Ruscha":["Russian","Русский"],"Inglizcha":["English","Английский"],"Slaydlar soni":["Number of slides","Количество слайдов"],"Daraja":["Level","Уровень"],"Umumiy":["General","Общий"],"Maktab":["School","Школа"],"Litsey / Kollej":["Lyceum / College","Лицей / Колледж"],"Universitet":["University","Университет"],"Rang uslubi":["Colour style","Цветовой стиль"],"Amber":["Amber","Янтарный"],"Koʻk":["Blue","Синий"],"Yashil":["Green","Зелёный"],"Taqdimot yaratish":["Create slides","Создать презентацию"],"Kuniga 2 ta bepul (yengil suv belgisi bilan). Cheksiz va suv belgisisiz: obuna, 15 000 soʻm / oy. Yuklashdan oldin fakt, sana va raqamlarni tekshiring.":["2 a day free (with a light watermark). Unlimited without a watermark: subscription, 15,000 soʻm / month. Check facts, dates and figures before downloading.","2 в день бесплатно (с лёгким водяным знаком). Без ограничений и без знака: подписка, 15 000 сум / месяц. Перед скачиванием проверьте факты, даты и цифры."],"Obuna — suv belgisisiz, cheksiz":["Subscription — unlimited, no watermark","Подписка — без ограничений и без знака"],"15 000 soʻm / oy. Obunachilar uchun taqdimotlar suv belgisisiz va kunlik cheklovsiz.":["15,000 soʻm / month. Subscribers get slides without a watermark or daily limit.","15 000 сум / месяц. Для подписчиков — без водяного знака и дневного лимита."],"Batafsil":["Details","Подробнее"],"AI taqdimot tuzyapti…":["AI is building your slides…","ИИ составляет презентацию…"],"Bu bir necha soniya davom etadi":["This takes a few seconds","Это займёт несколько секунд"],"Tahrirlash":["Edit","Редактировать"],"Qaytadan":["Regenerate","Заново"],"Tahrir rejimi yoniq — slayddagi matnni bosib oʻzgartiring. Oʻzgarishlar yuklamaga ham tushadi.":["Edit mode is on — click the slide text to change it. Changes are included in the download.","Режим правки включён — нажмите на текст слайда, чтобы изменить. Правки попадут и в файл."],"Foydalanish shartlari":["Terms of use","Условия использования"],"Maxfiylik":["Privacy","Конфиденциальность"],"Telegram orqali kirish":["Sign in with Telegram","Вход через Telegram"],"Telegram'da ochish":["Open in Telegram","Открыть в Telegram"],"Tasdiqlashni kutyapmiz…":["Waiting for confirmation…","Ждём подтверждения…"],"Yopish":["Close","Закрыть"],"Obuna — 15 000 soʻm / oy":["Subscription — 15,000 soʻm / month","Подписка — 15 000 сум / месяц"],"Suv belgisisiz, toza taqdimotlar":["Clean slides without a watermark","Чистые презентации без водяного знака"],"Kunlik cheklovsiz — xohlagancha yarating":["No daily limit — create as many as you like","Без дневного лимита — создавайте сколько угодно"],"Yangi imkoniyatlar birinchi boʻlib":["New features first","Новые возможности первыми"],"Toʻlov tizimi (Payme/Click) tez orada ulanadi. Hozircha obuna uchun biz bilan Telegram orqali bogʻlaning — faollashtiramiz.":["Online payment (Payme/Click) is coming soon. For now, contact us on Telegram and we will activate your subscription.","Оплата (Payme/Click) скоро появится. Пока напишите нам в Telegram — мы активируем подписку."],"Bogʻlanish":["Contact us","Связаться"],"Tugmani bosing — Telegram ochiladi. Botda":["Press the button to open Telegram. In the bot, press","Нажмите кнопку — откроется Telegram. В боте нажмите"],"tugmasini bosing, va avtomatik kirasiz.":["and you will be signed in automatically.","и вы войдёте автоматически."],"tugmasini bosing, va avtomatik kirasiz. Telefon raqam yoki parol kerak emas.":["and you will be signed in automatically. No phone number or password needed.","и вы войдёте автоматически. Номер телефона и пароль не нужны."],"Iltimos, mavzuni yozing.":["Please type a topic.","Пожалуйста, введите тему."],"Internet bilan aloqa yoʻq.":["No internet connection.","Нет связи с интернетом."],"Internet bilan aloqa yoʻq. Qaytadan urinib koʻring.":["No internet connection. Please try again.","Нет связи с интернетом. Попробуйте снова."],"Kirishni boshlab boʻlmadi. Qaytadan urining.":["Could not start sign-in. Please try again.","Не удалось начать вход. Попробуйте снова."],"Havola eskirdi. Qaytadan oching.":["The link has expired. Open it again.","Ссылка устарела. Откройте заново."],"Vaqt tugadi. «Telegram’da ochish»ni qayta bosing.":["Time ran out. Press “Open in Telegram” again.","Время вышло. Снова нажмите «Открыть в Telegram»."],"Xatolik yuz berdi. Qaytadan urinib koʻring.":["Something went wrong. Please try again.","Произошла ошибка. Попробуйте снова."],"Yuklab boʻlmadi. Oddiy brauzerda (Chrome) ochib koʻring.":["Download failed. Try opening the page in Chrome.","Не удалось скачать. Откройте страницу в Chrome."],"Yuklash kutubxonasi hali tayyor emas, bir soniyadan soʻng qayta bosing.":["The download tool is still loading. Press again in a second.","Модуль загрузки ещё не готов, нажмите снова через секунду."],"Masalan: Suvning tabiatdagi aylanishi":["For example: The water cycle in nature","Например: Круговорот воды в природе"]},D=document,E=D.documentElement,asl=new WeakMap(),til='uz';
+  var top=['header','.hero','#form','#loading','.tools','#editbadge','footer','#loginDlg','#subDlg'].map(function(x){return D.querySelector(x);}).filter(Boolean);
+  function tr(t){var k=t.trim().replace(/\s+/g,' '),v=L[k]||(/^\d+ ta$/.test(k)?[parseInt(k,10)+'',parseInt(k,10)+'']:0);return v?t.replace(t.trim(),v[til==='en'?0:1]):null;}
+  function yur(ildiz){var w=D.createTreeWalker(ildiz,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode())if(n.data.trim())bitta(n);}
+  function bitta(n){if(n.parentNode&&n.parentNode.closest&&n.parentNode.closest('.langs,.qayt'))return;var a=asl.get(n);if(!a||a.k!==n.data)a={u:n.data};var v=til==='uz'?a.u:tr(a.u);if(v==null)v=a.u;if(n.data!==v)n.data=v;a.k=n.data;asl.set(n,a);}
+  function qoy(x){til=x;if(E.lang!==x)E.lang=x;D.querySelectorAll('.langs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===x);});kuz.disconnect();top.forEach(yur);var i=D.getElementById('topic'),p='Masalan: Suvning tabiatdagi aylanishi';i.placeholder=x==='uz'?p:tr(p);D.title=(x==='en'?'AI slide maker':x==='ru'?'AI-презентации':'AI Taqdimot yaratuvchi')+' — StarkVision';top.forEach(function(t){kuz.observe(t,{childList:true,subtree:true,characterData:true});});}
+  var kuz=new MutationObserver(function(){if(til!=='uz')qoy(til);});
+  D.querySelectorAll('.langs button').forEach(function(b){b.onclick=function(){try{localStorage.setItem('lang',b.dataset.lang);}catch(e){}qoy(b.dataset.lang);};});
+  var s='uz';try{s=localStorage.getItem('lang')||'uz';}catch(e){}qoy(/^(uz|en|ru)$/.test(s)?s:'uz');
+  D.getElementById('thm').onclick=function(){var y=E.getAttribute('data-theme')==='light'?'dark':'light';E.setAttribute('data-theme',y);try{localStorage.setItem('tema',y);}catch(e){}};
+})();
+</script>
 <script src="fon.js" defer></script>
 </body>
 </html>

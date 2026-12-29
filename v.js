@@ -83,8 +83,8 @@
   /* Yutuq nishonlari: hisoblagichlar shu brauzerda saqlanadi */
   V.NISHON = [
     ['registon', 'Registon', 'Birinchi vositadan foydalaning', 'vosita', 1], ['kalon', 'Minorai Kalon', '7 xil kunda saytga kiring', 'kun', 7],
-    ['ichan', 'Ichan-qalʼa', 'Bellashuvda bir marta gʻalaba qozoning', 'galaba', 1], ['teleminora', 'Ulugʻbek rasadxonasi', 'Bitta oʻyinda 10 tadan 10 ta toʻgʻri javob bering', 'ontalik', 1],
-    ['chorsu', 'Chorsu gumbazi', '5 xil vositani sinab koʻring', 'turli', 5], ['oqsaroy', 'Oqsaroy', 'Bellashuvda jami 30 ta toʻgʻri javob bering', 'togri', 30],
+    ['ichan', 'Ichan-qalʼa', 'Doʻst bilan duelda bir marta gʻalaba qozoning', 'galaba', 1], ['teleminora', 'Ulugʻbek rasadxonasi', 'Bitta oʻyinda 10 tadan 10 ta toʻgʻri javob bering', 'ontalik', 1],
+    ['chorsu', 'Chorsu gumbazi', '5 xil vositani sinab koʻring', 'turli', 5], ['oqsaroy', 'Oqsaroy', 'Doʻst bilan duelda jami 30 ta toʻgʻri javob bering', 'togri', 30],
     ['chimyon', 'Chimyon togʻlari', 'Xarakter testini yakunlang', 'xarakter', 1], ['moynoq', 'Moʻynoq kemasi', 'Rezyume tuzing', 'rezyume', 1],
     ['ark', 'Buxoro arki', '10 ta bellashuv oʻynang', 'bellashuv', 10], ['fayoztepa', 'Fayoztepa', 'Oʻz testingizni tuzing', 'test', 1],
     ['nurota', 'Nurota chashmasi', 'Jami 100 ta savolga toʻgʻri javob bering', 'togri', 100], ['atlas', 'Margʻilon atlasi', '30 xil kunda saytga kiring', 'kun', 30]
@@ -199,3 +199,10 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;y(r&&r.name?r.n
 fetch('https://alisher-jarayon.abdurahimovalishera.workers.dev/sayt').then(function(r){return r.json();}).then(function(d){if(!d.toxtagan)return;var B=document.body,b=document.createElement('div');b.id='toxtagan';b.setAttribute('role','alert');b.style.cssText='position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;background:#07172b;color:#eaf4ff;font:16px/1.5 Onest,system-ui,sans-serif';
 [['StarkVision','font-weight:700;color:#38e1ff'],['Sayt vaqtincha toʻxtatilgan','font-size:26px;font-weight:700;line-height:1.25'],['Tez orada qayta ochiladi.',''],['Сайт временно приостановлен · The site is temporarily paused','font-size:14px;color:#a9c4da'],['StarkVisionUz@gmail.com','font-size:14px;color:#a9c4da']].forEach(function(x){var p=document.createElement('div');p.textContent=x[0];p.style.cssText=x[1];b.appendChild(p);});
 [].forEach.call(B.children,function(x){x.inert=true;});document.documentElement.style.overflow='hidden';B.appendChild(b);}).catch(function(){});})();
+
+/* Tashrif: rozilik boʻlmasa faqat sahifa ochilgani sanaladi; rozilik boʻlsa tasodifiy mehmon raqami bilan. Tibbiy yordamda raqam hech qachon yuborilmaydi */
+(function(){if(window.__xv||!/(^|\.)starkvision\.uz$/.test(location.hostname)||/boshqaruv/.test(location.pathname)||navigator.webdriver&&!window.__sinov)return;window.__xv=1;var k='',r='';
+try{if(localStorage.getItem('consent')==='all'&&localStorage.getItem('roz2')==='1'){k=localStorage.getItem('mehmon');if(!/^[0-9a-f]{8}$/.test(k||'')){k=[].map.call(crypto.getRandomValues(new Uint8Array(4)),function(x){return ('0'+x.toString(16)).slice(-2);}).join('');localStorage.setItem('mehmon',k);}}else localStorage.removeItem('mehmon');}catch(e){k='';}
+try{var u=new URL(document.referrer);if(u.hostname!==location.hostname)r=u.hostname;}catch(e){}
+if(/soglik/.test(location.pathname))k=r='';
+fetch('https://alisher-jarayon.abdurahimovalishera.workers.dev/tashrif',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({p:location.pathname,k:k,r:k?r:''})}).catch(function(){});})();

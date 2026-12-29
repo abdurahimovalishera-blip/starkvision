@@ -331,8 +331,7 @@ function renderRent(pane) {
       const list = rent.filter(p => p.firm === f.id);
       return `<div class="group"><h3>${esc(f.name)} · ${list.length} ta</h3>
         <div class="items">${list.length ? list.map(itemHtml).join('') : '<div class="empty">Hozircha eʼlon yoʻq</div>'}</div></div>`;
-    }).join('')}
-    <p class="msg"><a href="ijara.html" target="_blank" rel="noopener">${ic('i-eye')} Saytda koʻrish</a></p>`;
+    }).join('')}`;
   document.getElementById('newRent').onclick = () => openForm({ kind: 'rent', firm: (S.firms[0] || {}).id, free: true, active: true, cond: [], use: [], photos: [], unit: UNITS[0] });
   wireItems(pane);
 }
@@ -349,7 +348,7 @@ function renderBanners(pane) {
   const bs = S.posts.filter(p => p.kind === 'banner');
   pane.innerHTML = `
     <div class="head"><h2>Bannerlar</h2><button class="btn sun" type="button" id="newBn">${ic('i-plus')} Yangi banner</button></div>
-    <div class="items">${bs.length ? bs.map(itemHtml).join('') : '<div class="empty">Qoʻshimcha banner yoʻq. Bosh sahifada saytning oʻz bannerlari aylanib turibdi: Testlar, Ingliz tili, Viktorina, Ijara, Donat va Reklama.</div>'}</div>
+    <div class="items">${bs.length ? bs.map(itemHtml).join('') : '<div class="empty">Banner yoʻq. Birinchisini qoʻshsangiz, bosh sahifada aylanib turuvchi oyna paydo boʻladi.</div>'}</div>
     <p class="msg">Bu yerda qoʻshilgan bannerlar bosh sahifadagi aylanib turuvchi oynaning boshida, «Reklama» belgisi bilan chiqadi. Muddati tugagach oʻzi yashiriladi. <a href="index.html" target="_blank" rel="noopener">Saytda koʻrish</a></p>`;
   document.getElementById('newBn').onclick = () => openForm({ kind: 'banner', active: true, photos: [] });
   wireItems(pane);

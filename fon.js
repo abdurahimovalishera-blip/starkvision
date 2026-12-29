@@ -1,5 +1,5 @@
 /* StarkVision — jonli fon va qaytish tugmasi. Kutubxonasiz.
-   Fon past oʻlchamda, sekundiga 24 kadr chiziladi; sahifa yashirinsa toʻxtaydi, qurilma sekin boʻlsa qotib turgan rasmga oʻtadi. */
+   Fon past oʻlchamda, kompyuterda sekundiga 24, telefonda 20, kuchsiz telefonda 12 kadr chiziladi; sahifa yashirinsa toʻxtaydi, qurilma sekin boʻlsa qotib turgan rasmga oʻtadi. */
 (function () {
   'use strict';
   var D = document.documentElement, oq = function () { return D.getAttribute('data-theme') === 'light'; };
@@ -22,10 +22,12 @@
   /* ---------- 2. Manzara: yulduz, togʻ, neon panjara (bir marta chiziladi) ---------- */
   var m = document.createElement('canvas'), f = document.createElement('canvas'); m.id = 'manz'; f.id = 'fon'; m.setAttribute('aria-hidden', 'true'); f.setAttribute('aria-hidden', 'true');
   document.body.insertBefore(m, document.body.firstChild); document.body.insertBefore(f, m);
-  var W = 0, H = 0;
+  var W = 0, H = 0, N = navigator, tel = matchMedia('(pointer:coarse)').matches;
+  /* kuchsiz telefon: xotira yoki protsessor kam — past oʻlcham va sekundiga 12 kadr; juda kuchsizida fon qimirlamaydi */
+  var kuchsiz = tel && ((N.deviceMemory || 8) <= 4 || (N.hardwareConcurrency || 8) <= 4), judaKuchsiz = tel && ((N.deviceMemory || 8) <= 2 || (N.hardwareConcurrency || 8) <= 2), QADAM = kuchsiz ? 83 : tel ? 50 : 40;
   function tasod(s) { return function () { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
   function manzara() {
-    var k = Math.min(1.5, window.devicePixelRatio || 1), L = oq(), c = m.getContext('2d'), R = tasod(77), i, x;
+    var k = Math.min(kuchsiz ? 1 : 1.5, window.devicePixelRatio || 1), L = oq(), c = m.getContext('2d'), R = tasod(77), i, x;
     W = m.clientWidth; H = m.clientHeight; if (!W || !H) return;
     m.width = W * k; m.height = H * k; c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, W, H);
     if (!L) for (i = 0; i < 90; i++) { c.globalAlpha = .25 + R() * .7; c.fillStyle = '#DDF6FF'; x = R() < .12 ? 1.5 : .8; c.beginPath(); c.arc(R() * W, R() * H * .55, x, 0, 6.3); c.fill(); }
@@ -65,15 +67,15 @@
     var a = g.getAttribLocation(p, 'p'); g.enableVertexAttribArray(a); g.vertexAttribPointer(a, 2, g.FLOAT, false, 0, 0);
     ut = g.getUniformLocation(p, 't'); ur = g.getUniformLocation(p, 'r'); ul = g.getUniformLocation(p, 'L'); tayyor = true;
   }
-  function olcham() { if (!tayyor) return; var k = Math.min(1, 390 / Math.max(W, 1), 720 / Math.max(H, 1)); f.width = Math.max(2, W * k | 0); f.height = Math.max(2, H * k | 0); g.viewport(0, 0, f.width, f.height); }
+  function olcham() { if (!tayyor) return; var k = Math.min(1, (kuchsiz ? 220 : 390) / Math.max(W, 1), (kuchsiz ? 420 : 720) / Math.max(H, 1)); f.width = Math.max(2, W * k | 0); f.height = Math.max(2, H * k | 0); g.viewport(0, 0, f.width, f.height); }
   function chiz(s) { if (!tayyor) return; g.uniform1f(ut, s % 3000 + 40); g.uniform2f(ur, f.width, f.height); g.uniform1f(ul, oq() ? 1 : 0); g.drawArrays(g.TRIANGLES, 0, 3); }
-  var sokin = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
+  var sokin = matchMedia('(prefers-reduced-motion: reduce)').matches || judaKuchsiz || !!(navigator.connection && navigator.connection.saveData);
   var id = 0, old = 0, ich = 0, son = 0, jami = 0;
   function kadr(v) {
     id = 0; if (document.hidden || sokin) return;
     if (old) { var d = v - old; if (son < 90 && d < 400) { son++; jami += d; if (son === 90 && jami / 90 > 30) { sokin = true; D.dataset.fon = 'sokin'; return; } } }
-    old = v; if (v - ich >= 40) { ich = v; chiz(v / 1000); }
-    if (son < 90) id = requestAnimationFrame(kadr); else id = setTimeout(function () { id = requestAnimationFrame(kadr); }, 34); /* tezlik oʻlchangach, bekorga kadr soʻralmaydi */
+    old = v; if (v - ich >= QADAM) { ich = v; chiz(v / 1000); }
+    if (son < 90) id = requestAnimationFrame(kadr); else id = setTimeout(function () { id = requestAnimationFrame(kadr); }, QADAM - 6); /* tezlik oʻlchangach, bekorga kadr soʻralmaydi */
   }
   function yur() { old = 0; if (!id && !sokin && tayyor) id = requestAnimationFrame(kadr); }
   function hammasi() { manzara(); olcham(); chiz(performance.now() / 1000); }
@@ -101,18 +103,12 @@ window.natija=function(bolim,nom,togri,jami){
   try{var a=JSON.parse(localStorage.getItem('natijalar')||'[]');a.unshift({b:bolim,n:String(nom||''),t:togri,j:jami,v:Date.now()});localStorage.setItem('natijalar',JSON.stringify(a.slice(0,300)));}catch(e){}
 };
 
-/* Boʻlimlar kitob varagʻidek ochilib chiqadi */
+/* Boʻlimlar yengil paydo boʻladi: har sahifada faqat birinchi kirishda, qaytganda darhol koʻrinadi */
 (function(){
-  if(!window.IntersectionObserver||!document.body.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var SEL='.blg>.bl,.tcard,.modes>.mode,.cats>.cat,.tile,main .w';
-  var n=0,t=0,io=new IntersectionObserver(function(es){es.forEach(function(e){
-    if(!e.isIntersecting)return;var el=e.target;io.unobserve(el);
-    var now=Date.now();if(now-t>400)n=0;t=now;
-    var a=el.animate([{opacity:0,transform:'perspective(1100px) rotateY(-88deg)',transformOrigin:'left center'},{opacity:1,offset:.35},{opacity:1,transform:'perspective(1100px) rotateY(0deg)',transformOrigin:'left center'}],{duration:750,delay:n++*130,easing:'cubic-bezier(.22,.7,.25,1)',fill:'backwards'});
-    el.classList.remove('varaq-kut');
-  });},{threshold:.12});
-  function qosh(){var v=window.__introBusy;if(v){setTimeout(qosh,200);return;}document.querySelectorAll(SEL).forEach(function(el){if(el.dataset.v)return;el.dataset.v=1;el.classList.add('varaq-kut');io.observe(el);});}
-  qosh();var k=0;new MutationObserver(function(){clearTimeout(k);k=setTimeout(qosh,60);}).observe(document.body,{childList:true,subtree:true});
+  var K='kordi:'+location.pathname.replace(/index\.html$/,'');
+  try{if(sessionStorage.getItem(K))return;sessionStorage.setItem(K,'1');}catch(e){return;}
+  if(!document.body.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.querySelectorAll('.blg>.bl,.tcard,.modes>.mode,.cats>.cat,.tile').forEach(function(el,n){if(n<8)el.animate([{opacity:0},{opacity:1}],{duration:260,delay:n*35,easing:'ease-out',fill:'backwards'});});
 })();
 
 /* Texnik xato haqida egasining Telegram botiga xabar: faqat xato matni va sahifa nomi ketadi */
@@ -126,3 +122,10 @@ addEventListener('unhandledrejection',function(e){var r=e.reason;y(r&&r.name?r.n
 fetch('https://alisher-jarayon.abdurahimovalishera.workers.dev/sayt').then(function(r){return r.json();}).then(function(d){if(!d.toxtagan)return;var B=document.body,b=document.createElement('div');b.id='toxtagan';b.setAttribute('role','alert');b.style.cssText='position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;background:#07172b;color:#eaf4ff;font:16px/1.5 Onest,system-ui,sans-serif';
 [['StarkVision','font-weight:700;color:#38e1ff'],['Sayt vaqtincha toʻxtatilgan','font-size:26px;font-weight:700;line-height:1.25'],['Tez orada qayta ochiladi.',''],['Сайт временно приостановлен · The site is temporarily paused','font-size:14px;color:#a9c4da'],['StarkVisionUz@gmail.com','font-size:14px;color:#a9c4da']].forEach(function(x){var p=document.createElement('div');p.textContent=x[0];p.style.cssText=x[1];b.appendChild(p);});
 [].forEach.call(B.children,function(x){x.inert=true;});document.documentElement.style.overflow='hidden';B.appendChild(b);}).catch(function(){});})();
+
+/* Tashrif: rozilik boʻlmasa faqat sahifa ochilgani sanaladi; rozilik boʻlsa tasodifiy mehmon raqami bilan. Tibbiy yordamda raqam hech qachon yuborilmaydi */
+(function(){if(window.__xv||!/(^|\.)starkvision\.uz$/.test(location.hostname)||/boshqaruv/.test(location.pathname)||navigator.webdriver&&!window.__sinov)return;window.__xv=1;var k='',r='';
+try{if(localStorage.getItem('consent')==='all'&&localStorage.getItem('roz2')==='1'){k=localStorage.getItem('mehmon');if(!/^[0-9a-f]{8}$/.test(k||'')){k=[].map.call(crypto.getRandomValues(new Uint8Array(4)),function(x){return ('0'+x.toString(16)).slice(-2);}).join('');localStorage.setItem('mehmon',k);}}else localStorage.removeItem('mehmon');}catch(e){k='';}
+try{var u=new URL(document.referrer);if(u.hostname!==location.hostname)r=u.hostname;}catch(e){}
+if(/soglik/.test(location.pathname))k=r='';
+fetch('https://alisher-jarayon.abdurahimovalishera.workers.dev/tashrif',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({p:location.pathname,k:k,r:k?r:''})}).catch(function(){});})();

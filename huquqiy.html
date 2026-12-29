@@ -6,6 +6,7 @@
 <script src="tg.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Huquqiy maʼlumot — StarkVision</title>
+<link rel="manifest" href="manifest.json">
 
 <meta name="description" content="StarkVision saytidan foydalanish shartlari, maxfiylik siyosati, mualliflik huquqi, reklama qoidalari va ogohlantirishlar.">
 <meta name="theme-color" content="#030812">
@@ -89,16 +90,6 @@ main,footer{position:relative;z-index:1}
 
 /* ---------- Dengiz toʻlqinlari (fon) ---------- */
 :root{--sea:#38BDF8;--w1:rgba(56,189,248,.055);--w2:rgba(126,166,255,.045);--w3:rgba(56,189,248,.035)}
-.sea{position:fixed;left:0;right:0;bottom:0;height:42vh;z-index:0;pointer-events:none;overflow:hidden}
-.sea i{position:absolute;left:0;bottom:0;width:200%;height:100%;
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath d='M0 160C240 100 480 220 720 160S1200 220 1440 160V320H0z'/%3E%3C/svg%3E") repeat-x 0 100%/50% 100%;
-          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath d='M0 160C240 100 480 220 720 160S1200 220 1440 160V320H0z'/%3E%3C/svg%3E") repeat-x 0 100%/50% 100%;
-  animation:seaMove 38s linear infinite;will-change:transform}
-.sea i:nth-child(1){background:var(--w1);height:100%;animation-duration:46s}
-.sea i:nth-child(2){background:var(--w2);height:78%;animation-duration:31s;animation-direction:reverse}
-.sea i:nth-child(3){background:var(--w3);height:56%;animation-duration:22s}
-@keyframes seaMove{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
-@media (prefers-reduced-motion:reduce){.sea i{animation:none}}
 /* ---------- Rejim tugmasi ---------- */
 .thm{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--tx);display:grid;place-items:center;cursor:pointer;font-size:18px;padding:0}
 .thm:hover{background:var(--glass2)}
@@ -122,9 +113,8 @@ html[data-theme="light"]{
 html[data-theme="light"] body{background:radial-gradient(900px 480px at 10% -10%,rgba(217,119,6,.08),transparent 62%),radial-gradient(1000px 520px at 85% -12%,rgba(14,116,144,.11),transparent 62%),var(--bg);background-repeat:no-repeat}
 html[data-theme="light"] header{background:rgba(255,255,255,.88);box-shadow:0 6px 24px -20px rgba(17,24,39,.35)}
 html[data-theme="light"] header nav{background:rgba(255,255,255,.8)}
-html[data-theme="light"] nav a[aria-current="page"],html[data-theme="light"] .tabs button[aria-pressed="true"],html[data-theme="light"] .seg button[aria-pressed="true"]{color:#fff}
+html[data-theme="light"] nav a[aria-current="page"]{color:#fff}
 html[data-theme="light"] .logo-t{color:#fff;background:linear-gradient(135deg,#0E7490,#1E3A8A);box-shadow:none}
-html[data-theme="light"] .btn.sun{color:#fff;background:linear-gradient(135deg,#0E7490,#1E3A8A);box-shadow:0 10px 22px -14px rgba(14,116,144,.8)}
 html[data-theme="light"] .thm{background:#fff}
 html[data-theme="light"] a{color:#0E7490}
 html[data-theme="light"] .toc a{color:var(--tx2)}
@@ -150,23 +140,7 @@ html[data-theme="light"] .ckb{background:rgba(255,255,255,.97);box-shadow:0 24px
 @media (max-width:560px){.ckb-a{width:100%}.ckb-a button{flex:1 1 auto}}
 
 /* ---------- v3: fon videolari, barglar, musiqa tugmasi ---------- */
-.sea{display:none}
-#drift{display:none}
-.bgv{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.bgv video{position:absolute;left:0;width:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
-.bgv video.on{opacity:var(--bgo,.34)}
-.bgv .bg-top{top:0;height:30vh;-webkit-mask:linear-gradient(180deg,#000 35%,transparent);mask:linear-gradient(180deg,#000 35%,transparent)}
-.bgv .bg-bot{bottom:0;height:34vh;-webkit-mask:linear-gradient(0deg,#000 40%,transparent);mask:linear-gradient(0deg,#000 40%,transparent)}
-.bgv .leaves{position:absolute;inset:0;width:100%;height:100%}
-html[data-theme="light"] .bgv{--bgo:.42}
-html[data-theme="light"] .bgv video{filter:saturate(.9) brightness(1.05)}
-.mus{position:relative}
-.mus .slash{position:absolute;left:9px;right:9px;top:50%;height:2px;border-radius:2px;background:currentColor;transform:rotate(-45deg);opacity:.85}
-.mus[aria-pressed="true"] .slash{display:none}
-.mus.playing svg{animation:musPulse 1.6s ease-in-out infinite}
-@keyframes musPulse{50%{transform:scale(1.12)}}
 @media (max-width:560px){.bar .thm{margin-left:auto}}
-@media (prefers-reduced-motion:reduce){.mus.playing svg{animation:none}}
 
 /* ---------- v5: footer ---------- */
 html footer.sf{display:block;position:relative;z-index:1;margin-top:56px;padding:0;border:0;background:#0B1220;color:#CBD5E1;font:400 14px/1.45 var(--f-b,system-ui),system-ui,sans-serif;letter-spacing:0;text-transform:none}
@@ -175,22 +149,15 @@ html footer.sf nav a{padding:0;border-radius:0;background:none;font:inherit}
 html footer.sf .wrap{display:block}
 html footer.sf .sf-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:28px;padding-top:44px;padding-bottom:36px}
 html footer.sf h4{margin:0 0 14px;font:600 14px var(--f-b,inherit);color:#fff;letter-spacing:0}
-html footer.sf a,html footer.sf .linkbtn{color:#94A3B8;text-decoration:none;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:left}
-html footer.sf a:hover,html footer.sf .linkbtn:hover{color:#fff}
+html footer.sf a{color:#94A3B8;text-decoration:none;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:left}
+html footer.sf a:hover{color:#fff}
 html footer.sf .sf-col{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
 html footer.sf .sf-col h4{margin-bottom:4px}
 html footer.sf .sf-brand{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
 html footer.sf .sf-brand .logo{color:#fff;margin-bottom:6px}
 html footer.sf .sf-brand .logo span:last-child{display:inline;color:#fff;font:500 18px var(--f-d)}
 html footer.sf .sf-brand p{margin:0;color:#E2E8F0;font-weight:500;max-width:260px}
-html footer.sf .sf-big{color:#fff;font:600 17px var(--f-b,inherit)}
 html footer.sf .sf-mail{color:#94A3B8;font-size:13.5px;overflow-wrap:anywhere}
-html footer.sf .sf-pay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
-html footer.sf .sf-pt{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 10px;border-radius:12px;background:#162033;border:1px solid #1F2B40;color:#fff;transition:background .2s,border-color .2s}
-html footer.sf .sf-pt:hover{background:#1C2940;border-color:#2B5D72;color:#fff}
-html footer.sf .sf-pt img{width:24px;height:24px;border-radius:6px;flex:none}
-html footer.sf .sf-pt b{font:700 12.5px var(--f-b,inherit);letter-spacing:.02em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html footer.sf .sf-pt svg{height:30px;width:52px}
 html footer.sf .sf-bot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));border-top:1px solid #1F2B40;color:#64748B;font-size:13px}
 html footer.sf .sf-soc{display:flex;gap:8px}
 html footer.sf .sf-soc a{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#162033;color:#CBD5E1}
@@ -210,7 +177,7 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
   <div class="wrap bar">
     <a class="logo" href="index.html" aria-label="StarkVision bosh sahifa"><span class="logo-t"></span><span>StarkVision</span></a>
     <nav class="top" aria-label="Asosiy menyu">
-      <a href="bilim.html">Bellashuv</a>
+      <a href="bilim.html">Bilim bellashuvi</a>
                   <a href="index.html#donate">Donat</a>
       <a href="index.html#contact">Aloqa</a>
     </nav>
@@ -240,7 +207,7 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
       <p>StarkVision (keyingi oʻrinlarda — «Sayt») — bilim sinash, oʻrganish va dam olish uchun moʻljallangan bepul taʼlimiy loyiha. Saytdan foydalanish orqali siz ushbu shartlarga rozilik bildirasiz.</p>
       <h3>Saytdan foydalanish</h3>
       <ul>
-        <li>Viktorina, testlar va maqolalar bepul. Roʻyxatdan oʻtish faqat reyting va natijalarni saqlash uchun kerak.</li>
+        <li>Vositalar va bilim bellashuvi bepul. Vositalardan foydalanish uchun roʻyxatdan oʻtish shart emas, hisob bellashuvda qatnashish va natijani saqlash uchun kerak.</li>
         <li>Ism sifatida haqoratli, boshqa shaxsni oʻzi qilib koʻrsatuvchi yoki reklama xarakteridagi soʻzlardan foydalanmang.</li>
         <li>Reytingda natijani sunʼiy oshirish, avtomatik dasturlar (bot) ishlatish, saytga hujum qilish yoki uning ishlashiga xalaqit berish taqiqlanadi.</li>
         <li>Qoidalar buzilganda Sayt maʼmuriyati natijani reytingdan olib tashlashi yoki hisobni bloklashi mumkin.</li>
@@ -265,18 +232,17 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
           <tr><td>Google orqali kirish</td><td>Google bizga hisobingizdagi ism, pochta manzili va hisob raqamini koʻrsatadi. Biz faqat ismni va hisob raqamining qaytarib boʻlmaydigan kodini saqlaymiz (qayta kirganingizda tanish uchun). Pochta manzilingiz saqlanmaydi va hech kimga berilmaydi.</td></tr>
           <tr><td>Telegram orqali kirish</td><td>Ismingiz, Telegram ID raqamingiz va (boʻlsa) username. Telefon raqamingiz bizga berilmaydi.</td></tr>
           <tr><td>Ism bilan kirish</td><td>Faqat siz tanlagan ism.</td></tr>
-          <tr><td>Viktorina</td><td>Natijalar, ballar va reytingdagi oʻrningiz. Reytingda tanlagan ismingiz koʻrinadi.</td></tr>
-          <tr><td>Tashrif statistikasi (faqat roziligingiz bilan)</td><td>Davlat va shahar, qurilma turi, brauzer va saytga qaysi manzildan oʻtganingiz. IP manzil ochiq holda saqlanmaydi.</td></tr>
+          <tr><td>Avvalgi viktorina (boʻlim yopilgan)</td><td>Ilgari oʻynaganlarning ismi, natijasi va bali serverda saqlanib turadi. Oʻchirishni soʻrashingiz mumkin.</td></tr>
+          <tr><td>Tashrif statistikasi (faqat roziligingiz bilan)</td><td>Tashrif vaqti, ochilgan sahifa, davlat va shahar, qurilma turi, saytga qaysi manzildan oʻtganingiz va brauzeringizga berilgan tasodifiy mehmon raqami. Ismingiz yozilmaydi, IP manzil ochiq holda saqlanmaydi. Yozuvlar 90 kundan keyin oʻchadi, umumiy hisobotlar sayt egasining Telegram botiga boradi. Rozilik bermasangiz, faqat sahifa necha marta ochilgani sanaladi. Tibbiy yordam sahifasida mehmon raqami, shahar va qurilma hech qachon yozilmaydi.</td></tr>
           <tr><td>Donat haqida xabar</td><td>Formaga oʻzingiz yozgan maʼlumot: ism (ixtiyoriy), summa, karta va xabar.</td></tr>
-          <tr><td>Testlar sahifasi</td><td>Natijalar faqat sizning qurilmangizda (brauzer xotirasida) saqlanadi va serverga yuborilmaydi.</td></tr>
           <tr><td>Foydali vositalar (summa, alifbo, kredit, QR-kod, PDF, rezyume va boshqalar)</td><td>Yozgan matningiz, fayl va rasmlaringiz faqat qurilmangizda ishlanadi, serverga yuborilmaydi. Baʼzi maydonlar qulaylik uchun brauzer xotirasida eslab qolinadi.</td></tr>
-          <tr><td>Bilim bellashuvi (roʻyxatdan oʻtganlar)</td><td>Ism va familiyaning birinchi harfi («Aziz K.»), viloyat, tuman, maktab, oʻquvchida sinf ham, login, natija va berilgan sertifikat. PIN faqat qaytarib boʻlmaydigan kod koʻrinishida saqlanadi. Oʻquvchi hisobini shu maktab oʻqituvchisi ota-ona roziligini olgach tasdiqlaydi. Reytingda boshqalarga ism va familiyaning birinchi harfi, maktab raqami va ball koʻrinadi. Sertifikat havolasini ochgan odam shu qisqa ism, tuman, maktab, sinf va natijani koʻradi. Toʻliq familiya serverga yuborilmaydi: uni sertifikat egasi chop etishdan oldin oʻzi yozadi va u saqlanmaydi.</td></tr>
-          <tr><td>Tibbiy yordam</td><td>Yozganlaringiz faqat brauzeringizda ishlanadi, serverga yuborilmaydi va sahifa yopilganda oʻchadi. Toshkent ob-havosi Open-Meteo xizmatidan olinadi.</td></tr>
+          <tr><td>Bilim bellashuvi (roʻyxatdan oʻtganlar)</td><td>Ism va familiyaning birinchi harfi («Aziz K.»), viloyat, tuman, maktab, oʻquvchida sinf ham, login, natija va berilgan sertifikat. Google yoki Telegram orqali kirsangiz, oʻsha hisobning faqat qaytarib boʻlmaydigan belgisi saqlanadi. PIN ham faqat qaytarib boʻlmaydigan kod koʻrinishida saqlanadi. Oʻquvchi hisobini shu maktab oʻqituvchisi ota-ona roziligini olgach tasdiqlaydi. Reytingda boshqalarga ism va familiyaning birinchi harfi, maktab raqami va ball koʻrinadi. Sertifikat havolasini ochgan odam shu qisqa ism, tuman, maktab, sinf va natijani koʻradi. Toʻliq familiya serverga yuborilmaydi: uni sertifikat egasi chop etishdan oldin oʻzi yozadi va u saqlanmaydi.</td></tr>
+          <tr><td>Tibbiy yordam</td><td>Yozganlaringiz faqat brauzeringizda ishlanadi, serverga yuborilmaydi va sahifa yopilganda oʻchadi. Google yoki Telegram orqali kirsangiz, ismingiz faqat shu brauzerda turadi va yozganlaringizga bogʻlanmaydi. Toshkent ob-havosi Open-Meteo xizmatidan olinadi.</td></tr>
           <tr><td>Texnik xatolar</td><td>Sahifada xato chiqsa, xato matni va sahifa nomi sayt egasining Telegram botiga yuboriladi. Ismingiz va yozganlaringiz yuborilmaydi.</td></tr>
           <tr><td>AI taqdimot</td><td>Siz yozgan mavzu va sozlamalar taqdimot matnini tuzish uchun serverimiz orqali Google Gemini xizmatiga yuboriladi. Mavzuga shaxsiy maʼlumot yozmang.</td></tr>
           <tr><td>Doʻstlar bellashuvi va oʻz testini tuzish</td><td>Savollar, ism va natija havolaning oʻzida saqlanadi. Havolani kimga yuborsangiz, oʻsha odam ularni koʻradi.</td></tr>
           <tr><td>«Xato topdingizmi?» xabari</td><td>Faqat oʻzingiz yozgan matn va sahifa nomi sayt egasiga yuboriladi.</td></tr>
-          <tr><td>Homiladorlik va psixologik testlar</td><td>Javoblar hech qayerga yuborilmaydi va saqlanmaydi.</td></tr>
+          <tr><td>Xarakter testi</td><td>Javoblar hech qayerga yuborilmaydi va saqlanmaydi.</td></tr>
         </tbody>
       </table>
       <h3>Maʼlumot nima uchun ishlatiladi</h3>
@@ -290,8 +256,8 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
       <h3 id="cookie">Brauzer xotirasi (cookie)</h3>
       <p>Sayt reklama yoki kuzatuv cookie fayllaridan foydalanmaydi. Saytga birinchi kirganingizda tanlov oynasi chiqadi:</p>
       <ul>
-        <li><b>Faqat zarurlari</b> — brauzer xotirasida faqat sayt ishlashi uchun kerakli maʼlumot saqlanadi: til tanlovi, oq/qora rejim, kirish kaliti, intro koʻrsatilgan sana va test natijalaringiz. Tashrif statistikasi yozilmaydi.</li>
-        <li><b>Qabul qilish</b> — bunga qoʻshimcha ravishda tashrif statistikasi yoziladi: davlat va shahar, qurilma turi, brauzer va saytga qaysi manzildan oʻtganingiz. IP manzil ochiq holda saqlanmaydi.</li>
+        <li><b>Faqat zarurlari</b> — brauzer xotirasida faqat sayt ishlashi uchun kerakli maʼlumot saqlanadi: til tanlovi, oq/qora rejim, kirish kaliti, intro koʻrsatilgan sana va test natijalaringiz. Tashrifingiz haqida maʼlumot yozilmaydi, faqat sahifa ochilgani sanaladi.</li>
+        <li><b>Qabul qilish</b> — bunga qoʻshimcha ravishda tashrif statistikasi yoziladi: vaqt, sahifa, davlat va shahar, qurilma turi, tasodifiy mehmon raqami va saytga qaysi manzildan oʻtganingiz. IP manzil ochiq holda saqlanmaydi.</li>
       </ul>
       <p>Tanlovingizni istalgan vaqtda sahifa pastidagi <a href="#" data-cookie>«Cookie sozlamalari»</a> havolasi orqali oʻzgartirishingiz yoki maʼlumotlarni brauzer sozlamalarida oʻchirishingiz mumkin.</p>
       <h3>Sizning huquqlaringiz</h3>
@@ -308,7 +274,7 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
     <section class="doc" id="mualliflik">
       <h2>3. Mualliflik huquqi va manbalar</h2>
       <ul>
-        <li>Viktorina va testlardagi savollar, izohlar va sayt dizayni StarkVision uchun tayyorlangan. Ulardan foydalanganda saytga faol havola koʻrsating.</li>
+        <li>Bellashuv va testlardagi savollar, izohlar va sayt dizayni StarkVision uchun tayyorlangan. Ulardan foydalanganda saytga faol havola koʻrsating.</li>
         <li>Belgilar: <a href="https://tabler.io/icons" target="_blank" rel="noopener">Tabler Icons</a> (MIT litsenziyasi) va <a href="https://simpleicons.org" target="_blank" rel="noopener">Simple Icons</a> (CC0). Shriftlar: Geist va Onest (SIL Open Font License).</li>
         <li>Rasmlar: <a href="https://pixabay.com" target="_blank" rel="noopener">Pixabay</a> litsenziyasi asosida.</li>
         <li>Fotosuratlar <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels litsenziyasi</a> asosida (jumladan, Tibbiy yordam rasmi: Anthony Shkraba).</li>
@@ -319,11 +285,9 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
     <section class="doc" id="ogohlantirish">
       <h2>4. Testlar haqida ogohlantirish</h2>
       <ul>
-        <li><b>IQ va mantiq testi</b> haqiqiy IQ koʻrsatkichini aniqlamaydi. IQ faqat maxsus standart testlar va mutaxassis orqali aniqlanadi.</li>
-        <li><b>Psixologik testlar</b> oʻzingizni yaxshiroq tanish uchun moʻljallangan va psixologik tashxis emas. Holatingiz sizni bezovta qilsa, shifokor yoki psixolog bilan maslahatlashing.</li>
+        <li><b>Xarakter testi</b> oʻzingizni yaxshiroq tanish uchun moʻljallangan va psixologik tashxis emas. Holatingiz sizni bezovta qilsa, shifokor yoki psixolog bilan maslahatlashing.</li>
         <li><b>Tibbiy yordam boʻlimi</b> kalit soʻzlar boʻyicha umumiy yoʻnalish beradi. U shifokor emas, tashxis qoʻymaydi va dori buyurmaydi.</li>
-        <li><b>Homiladorlik soʻrovnomalari</b> faqat maʼlumot uchun va shifokor koʻrigi hamda tahlil oʻrnini bosmaydi.</li>
-        <li><b>Abituriyent testlari</b> mashq uchun. Rasmiy imtihon talablari va savollari bilan bogʻliq emas.</li>
+        <li><b>DTM bali va til darajasi hisobi</b> taxminiy. Rasmiy imtihon natijasi oʻrnini bosmaydi.</li>
       </ul>
       <div class="alert"><p>Sogʻligʻingiz keskin yomonlashsa, testni kutmang — darhol <b>103</b> raqamiga qoʻngʻiroq qiling.</p></div>
     </section>
@@ -383,7 +347,7 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
   </div>
   <div class="wrap sf-bot">
     <span>© 2026 StarkVision</span>
-    <div class="sf-soc"><a href="https://t.me/StarkVision_Uz" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a href="https://www.instagram.com/StarkVison_Uz" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.youtube.com/@Sample_Uz" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="mailto:StarkVisionUz@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></a></div>
+    <div class="sf-soc"><a href="https://t.me/StarkVision_Uz" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a href="https://www.instagram.com/StarkVision_Uz" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="mailto:StarkVisionUz@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></a></div>
   </div>
 </footer>
 <script>
@@ -403,12 +367,12 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
 (function(){
   var K = 'consent';
   var L = {
-    uz: { t:'Cookie va brauzer xotirasi', p:'Sayt ishlashi uchun zarur maʼlumot (kirish, til, oq/qora rejim) brauzeringizda saqlanadi. Tashrif statistikasini (davlat, qurilma, brauzer) yozishga ruxsat berasizmi?', a:'Qabul qilish', m:'Faqat zarurlari', d:'Batafsil' },
-    en: { t:'Cookies and browser storage', p:'Data the site needs to work (sign-in, language, light/dark mode) is kept in your browser. May we also record visit statistics (country, device, browser)?', a:'Accept', m:'Necessary only', d:'Details' },
-    ru: { t:'Cookie и память браузера', p:'Данные, нужные для работы сайта (вход, язык, светлая/тёмная тема), хранятся в вашем браузере. Разрешаете записывать статистику посещений (страна, устройство, браузер)?', a:'Принять', m:'Только необходимые', d:'Подробнее' }
+    uz: { t:'Cookie va brauzer xotirasi', p:'Sayt ishlashi uchun zarur maʼlumot (kirish, til, oq/qora rejim) brauzeringizda saqlanadi. Tashrif statistikasini (vaqt, sahifa, shahar, qurilma va tasodifiy mehmon raqami) yozishga ruxsat berasizmi?', a:'Qabul qilish', m:'Faqat zarurlari', d:'Batafsil' },
+    en: { t:'Cookies and browser storage', p:'Data the site needs to work (sign-in, language, light/dark mode) is kept in your browser. May we also record visit statistics (time, page, city, device and a random visitor number)?', a:'Accept', m:'Necessary only', d:'Details' },
+    ru: { t:'Cookie и память браузера', p:'Данные, нужные для работы сайта (вход, язык, светлая/тёмная тема), хранятся в вашем браузере. Разрешаете записывать статистику посещений (время, страница, город, устройство и случайный номер посетителя)?', a:'Принять', m:'Только необходимые', d:'Подробнее' }
   };
   function get(){ try { return localStorage.getItem(K); } catch (e) { return null; } }
-  function put(v){ try { localStorage.setItem(K, v); } catch (e) {} try { window.dispatchEvent(new CustomEvent('consent', { detail: v })); } catch (e) {} }
+  function put(v){ try { localStorage.setItem(K, v); v === 'all' ? localStorage.setItem('roz2', '1') : localStorage.removeItem('roz2'); } catch (e) {} try { window.dispatchEvent(new CustomEvent('consent', { detail: v })); } catch (e) {} }
   function lang(){ var l = null; try { l = localStorage.getItem('lang'); } catch (e) {} return L[l] ? l : 'uz'; }
   function show(){
     var old = document.getElementById('ckb'); if (old) old.remove();
@@ -430,71 +394,12 @@ html footer.sf .sf-soc svg{width:18px;height:18px}
   if (!get()) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show(); }
 })();
 </script>
-<script>
-/* ---------- v3: umumiy ovoz, musiqa, fon ---------- */
-(function(){
-  var LS = { get: function(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function(k, v){ try { localStorage.setItem(k, v); } catch (e) {} } };
-  var SS = { get: function(k){ try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: function(k, v){ try { sessionStorage.setItem(k, v); } catch (e) {} } };
-  var lang = LS.get('lang'); if (['uz', 'en', 'ru'].indexOf(lang) < 0) lang = 'uz';
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var saveData = !!(navigator.connection && navigator.connection.saveData);
-
-  /* Ovoz konteksti (bitta, hammaga) */
-  var AC = null;
-  window.__actx = function(){ if (!AC) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; AC = new C(); } if (AC.state === 'suspended') AC.resume(); return AC; };
-
-  /* Fasl */
-  var m = new Date().getMonth();
-  var season = m >= 2 && m <= 4 ? 'bahor' : m >= 5 && m <= 7 ? 'yoz' : m >= 8 && m <= 10 ? 'kuz' : 'qish';
-
-  /* Fon videolari */
-  var box = document.getElementById('bgv');
-  if (box) {
-    var top = box.querySelector('.bg-top'), bot = box.querySelector('.bg-bot');
-    if (top && bot && !saveData) {
-      top.src = 'media/shox-' + season + '.mp4'; bot.src = 'media/fon-ot.mp4';
-      [top, bot].forEach(function(v){ v.preload = 'auto'; v.addEventListener('playing', function(){ v.classList.add('on'); });
-        if (reduce) { v.addEventListener('loadeddata', function(){ v.classList.add('on'); }); v.load(); }
-        else { var p = v.play(); if (p && p.catch) p.catch(function(){}); } });
-      document.addEventListener('visibilitychange', function(){ [top, bot].forEach(function(v){ if (document.hidden) v.pause(); else if (!reduce) { var p = v.play(); if (p && p.catch) p.catch(function(){}); } }); });
-    }
-    /* Uchib tushayotgan barglar / gul barglari / qor */
-    var cv = box.querySelector('.leaves');
-    if (cv && !reduce) {
-      var cx = cv.getContext('2d'), W = 0, H = 0, dpr = Math.min(1.5, devicePixelRatio || 1), P = [];
-      var COL = { bahor: ['#F9A8D4', '#FBCFE8', '#FDF2F8', '#F472B6'], yoz: ['#4ADE80', '#22C55E', '#86EFAC'], kuz: ['#F59E0B', '#D97706', '#B45309', '#EAB308', '#DC2626', '#EA580C'], qish: ['#FFFFFF', '#E0F2FE', '#F1F5F9'] }[season];
-      var N = Math.round((innerWidth < 640 ? 22 : 42) * (season === 'yoz' ? 0.6 : 1));
-      var size = function(){ W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
-      var spawn = function(p, init){ p.x = Math.random() * W; p.y = init ? Math.random() * H : -20 - Math.random() * 80; p.s = season === 'qish' ? 2 + Math.random() * 3 : 7 + Math.random() * 8;
-        p.vy = (season === 'qish' ? 22 : 30) + Math.random() * 40; p.sw = 20 + Math.random() * 40; p.ph = Math.random() * 6.28; p.r = Math.random() * 6.28; p.vr = (Math.random() - .5) * 2.4; p.c = COL[(Math.random() * COL.length) | 0]; return p; };
-      size(); addEventListener('resize', size);
-      for (var i = 0; i < N; i++) P.push(spawn({}, true));
-      var last = performance.now(), light = function(){ return document.documentElement.getAttribute('data-theme') === 'light'; };
-      var frame = function(now){
-        var dt = Math.min(0.05, (now - last) / 1000); last = now; cx.clearRect(0, 0, W, H);
-        var alpha = light() ? (season === 'qish' ? 0.0 : 0.55) : 0.5;
-        P.forEach(function(p){
-          p.y += p.vy * dt; p.ph += dt * 1.3; p.r += p.vr * dt; var x = p.x + Math.sin(p.ph) * p.sw;
-          if (p.y > H + 30) spawn(p, false);
-          cx.save(); cx.translate(x, p.y); cx.rotate(p.r); cx.globalAlpha = season === 'qish' ? (light() ? 0.9 : 0.7) : alpha; cx.fillStyle = p.c;
-          if (season === 'qish') { if (light()) { cx.fillStyle = '#94A3B8'; } cx.beginPath(); cx.arc(0, 0, p.s, 0, 6.283); cx.fill(); }
-          else { cx.scale(1, 0.55 + 0.45 * Math.abs(Math.cos(p.ph))); cx.beginPath(); cx.moveTo(0, -p.s); cx.quadraticCurveTo(p.s * 0.9, 0, 0, p.s); cx.quadraticCurveTo(-p.s * 0.9, 0, 0, -p.s); cx.fill();
-            cx.globalAlpha *= 0.5; cx.strokeStyle = 'rgba(0,0,0,.35)'; cx.lineWidth = 0.8; cx.beginPath(); cx.moveTo(0, -p.s); cx.lineTo(0, p.s); cx.stroke(); }
-          cx.restore();
-        });
-        if (!document.hidden) requestAnimationFrame(frame); else document.addEventListener('visibilitychange', function v(){ document.removeEventListener('visibilitychange', v); last = performance.now(); requestAnimationFrame(frame); });
-      };
-      requestAnimationFrame(frame);
-    }
-  }
-})();
-</script>
 
 <script src="fon.js" defer></script>
 <style>
 /* SV logo: fonsiz, sayt foni ustida */
-.logo-t,.logo .mk,.brand .mk,html[data-theme] .logo-t{width:52px!important;height:37px!important;border-radius:0!important;box-shadow:none!important;background:url(logo.webp?v=8) center/contain no-repeat!important}
-html[data-theme="light"] .logo-t,html[data-theme="light"] .logo .mk,html[data-theme="light"] .brand .mk{background-image:url(logo-kun.webp?v=8)!important}
+.logo-t,html[data-theme] .logo-t{width:52px!important;height:37px!important;border-radius:0!important;box-shadow:none!important;background:url(logo.webp?v=8) center/contain no-repeat!important}
+html[data-theme="light"] .logo-t{background-image:url(logo-kun.webp?v=8)!important}
 </style>
 </body>
 </html>
